@@ -158,8 +158,32 @@ public partial class MainWindow
         catch (Exception) { return null; }
     }
 
-    /// <summary>Launch, CNF and the runner pages show the game's own splash (xbs_splash.png in the Game Folder). Without it the
-    /// banners are a plain dark surface.</summary>
+    /// <summary>The cover art the launcher was built with (assets\covers\cover.png or .jpg), or null when there is none.</summary>
+    internal static System.Windows.Media.Imaging.BitmapImage? LoadCoverArt() => CoverArt.Value;
+
+    private static readonly Lazy<System.Windows.Media.Imaging.BitmapImage?> CoverArt = new(ReadCoverArt);
+
+    private static System.Windows.Media.Imaging.BitmapImage? ReadCoverArt()
+    {
+        var assembly = typeof(MainWindow).Assembly;
+        var name = assembly.GetManifestResourceNames().FirstOrDefault(n => n.StartsWith("covers/cover.", StringComparison.OrdinalIgnoreCase));
+        if (name == null) return null;
+        try
+        {
+            using var stream = assembly.GetManifestResourceStream(name)!;
+            var bmp = new System.Windows.Media.Imaging.BitmapImage();
+            bmp.BeginInit();
+            bmp.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;   // the stream is closed after this
+            bmp.StreamSource = stream;
+            bmp.EndInit();
+            bmp.Freeze();
+            return bmp;
+        }
+        catch (Exception) { return null; }   // not a picture: the game's splash is used
+    }
+
+    /// <summary>Launch, CNF and the runner pages show the cover art, else the game's own splash (xbs_splash.png in the Game
+    /// Folder). Without either the banners are a plain dark surface.</summary>
     private void UpdateBannerArt()
     {
         if (LaunchBannerArt == null || CnfBannerArt == null) return;
@@ -168,6 +192,11 @@ public partial class MainWindow
         _bannerArtApplied = true;
         _bannerArtFile = file;
 
+        if (LoadCoverArt() is { } cover)
+        {
+            ApplyKeyArt(cover);
+            return;
+        }
         var art = LoadGameImage("xbs_splash.png");
         if (art == null)
         {

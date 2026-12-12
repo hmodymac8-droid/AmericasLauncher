@@ -1561,6 +1561,9 @@ Quick Play is not set up yet. Set it up on Home first. ||| Швидку гру �
 {0} is not installed. Install it on the Larp Based page first. ||| {0} не встановлено. Спочатку встановіть його на сторінці Larp Based.
 {0} is not installed. Install it in the launcher first. ||| {0} не встановлено. Спочатку встановіть його в лаунчері.
 There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| Ранера з назвою '{0}' немає. Використайте cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay або id ранера (vodka, sandbar, ...).
+# Discord button
+Discord ||| Discord
+Join our Discord for support ||| Приєднуйтеся до нашого Discord, щоб отримати допомогу
 # Jaxe
   by MrEikka |||   від MrEikka
 by MrEikka ||| від MrEikka

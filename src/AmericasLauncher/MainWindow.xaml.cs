@@ -54,6 +54,7 @@ public partial class MainWindow : Window
         LauncherUpdateStatusText.Text = $"Current version: v{version}";
 
         _config = _configService.Load();
+        MiniXsService.BaseFolder = _config.MiniXsFolder;
         ApplySidebarState(animate: false);
         Loaded += (_, _) => StartSidebarGlow();
         _configService.SaveFailed += ConfigSaveFailed;
@@ -1446,6 +1447,8 @@ public partial class MainWindow : Window
         SaveView.Visibility = SaveNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (SaveNavButton.IsChecked == true) { RefreshSavePage(); RefreshVictorySavePage(); RefreshVodkaSavePage(); _ = RefreshAutoSaveListAsync(); }
         ModsView.Visibility = ModsNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        RuntimeView.Visibility = RuntimeNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        if (RuntimeNavButton.IsChecked == true) _ = RefreshRuntimePageAsync();
         FoldersView.Visibility = FoldersNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (FoldersNavButton.IsChecked == true) RefreshFoldersPage();
         if (ModsNavButton.IsChecked == true) { RefreshModsPage(); RefreshVictoryModsPage(); }
@@ -2156,6 +2159,14 @@ public partial class MainWindow : Window
         }
     }
 
+    /// <summary>Game opens its download page in the browser; it never becomes a page, so it stays unchecked.</summary>
+    private void DownloadGameNav_Click(object sender, RoutedEventArgs e)
+    {
+        DownloadGameNavButton.IsChecked = false;
+        try { Process.Start(new ProcessStartInfo("https://gtahub.st/a/ddls") { UseShellExecute = true }); }
+        catch (Exception ex) { LocBox.Show(ex.Message, "Game", MessageBoxButton.OK, MessageBoxImage.Error); }
+    }
+
     private void Quit_Click(object sender, RoutedEventArgs e)
     {
         if (LocBox.Show("Quit Americas Launcher?", "Quit", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
@@ -2165,6 +2176,12 @@ public partial class MainWindow : Window
     private void Coffee_Click(object sender, RoutedEventArgs e)
     {
         try { Process.Start(new ProcessStartInfo("https://buymeacoffee.com/americaslauncher") { UseShellExecute = true }); }
+        catch (Exception ex) { LocBox.Show("Could not open browser: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error); }
+    }
+
+    private void Discord_Click(object sender, RoutedEventArgs e)
+    {
+        try { Process.Start(new ProcessStartInfo("https://discord.gg/NSMRVUbHmJ") { UseShellExecute = true }); }
         catch (Exception ex) { LocBox.Show("Could not open browser: " + ex.Message, "Error", MessageBoxButton.OK, MessageBoxImage.Error); }
     }
 
@@ -2428,6 +2445,10 @@ public partial class MainWindow : Window
             UpdatePageRunnerUi();   // no git: it has its own update check
             return;
         }
+
+        // git takes a moment to answer: the card shown before must not leave its pill and version line on this one.
+        VersionText.Text = "";
+        SetStatus("", ThemeBrushes.Get("Text.StatusNone"));
 
         try
         {
@@ -2778,6 +2799,7 @@ public partial class MainWindow : Window
         {
             SetBusy(false);
             if (RunnerService.IsChannelRunner(profile)) ApplyActionButtons(profile);   // Build turns grey again once built
+            UpdateCnfCards();   // the green tick on the Vodka card follows the build at once
         }
     }
 

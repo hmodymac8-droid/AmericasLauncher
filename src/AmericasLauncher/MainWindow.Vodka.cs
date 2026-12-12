@@ -243,6 +243,7 @@ public partial class MainWindow
         {
             SetBusy(false);
             ApplyActionButtons(profile);
+            UpdateCnfCards();
         }
     }
 
@@ -289,6 +290,7 @@ public partial class MainWindow
 
     private void Runtime_Click(object sender, RoutedEventArgs e)
     {
+        if (Selected is { } mini && IsMiniXs(mini)) { ShowMiniXsRuntimeDialog(); return; }
         if (Selected is not { } profile || !IsVodka(profile)) return;
         ShowVodkaRuntimeDialog(profile);
     }
@@ -410,7 +412,7 @@ public partial class MainWindow
     }
 
     /// <summary>Runs the repository's get-runtimes.ps1 for the given components, into the folder of vodka.exe.</summary>
-    private async Task<bool> DownloadVodkaRuntimesAsync(RunnerProfile profile, string[] keys, Action<string> log)
+    private async Task<bool> DownloadVodkaRuntimesAsync(RunnerProfile profile, string[] keys, Action<string> log, string? destination = null)
     {
         var source = RunnerService.SourceDir(profile);
         var script = Path.Combine(source, "scripts", "get-runtimes.ps1");
@@ -420,7 +422,7 @@ public partial class MainWindow
             return false;
         }
 
-        var dir = VodkaOutputDir(profile);
+        var dir = destination ?? VodkaOutputDir(profile);
         if (dir == null)
         {
             log("[!!] Vodka's source is not downloaded. Pick 'Install Stable' in the 'Install Source' menu first.");
@@ -453,7 +455,7 @@ public partial class MainWindow
             return false;
         }
 
-        log("[ok] Runtime files are next to vodka.exe.");
+        log(destination == null ? "[ok] Runtime files are next to vodka.exe." : "[ok] Downloaded and verified.");
         return true;
     }
 }
