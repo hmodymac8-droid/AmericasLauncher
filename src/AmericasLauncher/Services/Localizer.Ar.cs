@@ -460,7 +460,7 @@ PROFILE ||| الملف الشخصي
 Quality ||| جودة
 RESOLUTION ||| الدقة
 Releases page ||| صفحة الإصدارات
-Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| يعمل بشكل مستقل. زر التثبيت ينزّل ملف FoxHound المضغوط ويفك ضغطه؛ و«فتح FoxHound» يشغّل Foxhound.exe الذي له نافذة إعدادات خاصة (اضغط F1 داخل اللعبة لإعداداته).
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| يعمل بشكل مستقل. زر التثبيت ينزّل ملف FoxHound المضغوط ويفك ضغطه؛ و«تشغيل اللعبة» يشغّل Foxhound.exe الذي له نافذة إعدادات خاصة (اضغط F1 داخل اللعبة لإعداداته).
 STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| مجلد STREAMLINE (لـ DLSS؛ مجلد ‎bin\x64‎ من Streamline SDK من NVIDIA)
 Series S (faster) ||| Series S (أسرع)
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| يشغّل Foxhound.exe. إعداداته (الدقة، DLSS، المجلدات ...) موجودة في نافذته الخاصة.
@@ -600,7 +600,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| تشغيل ReVIctory
 Running... ||| قيد التشغيل...
 Choose a ReVIctory release to download: ||| اختر إصدار ReVIctory الذي تريد تنزيله:
-Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| زر التثبيت ينزّل victory.exe إلى مجلد اللعبة (المحدد في الإعدادات). «تشغيل ReVIctory» يشغّله، و«إيقاف» ينهيه.
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| زر التثبيت ينزّل victory.exe إلى مجلد اللعبة (المحدد في الإعدادات). «تشغيل اللعبة» يشغّله، و«إيقاف اللعبة» ينهيه.
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| حدد مجلد اللعبة في الإعدادات أولًا. يُنزَّل victory.exe إليه.
 Delete victory.exe in folder ||| حذف victory.exe من المجلد
 Delete everything about ReVIctory ||| حذف كل ما يخص ReVIctory
@@ -1555,10 +1555,14 @@ In all: {0} ||| المجموع: {0}
 Running now ||| قيد التشغيل الآن
 Last played {0} ||| آخر لعب {0}
 Played {0} this time, {1} in all. ||| لعبت {0} هذه المرة، و{1} في المجموع.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| لم يتم إعداد التشغيل السريع بعد. أعدّه من الصفحة الرئيسية أولًا.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} غير مثبّت. ثبّته من صفحة Larp Based أولًا.
+{0} is not installed. Install it in the launcher first. ||| {0} غير مثبّت. ثبّته من اللانشر أولًا.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| لا يوجد مشغّل باسم '{0}'. استخدم cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay أو معرّف مشغّل (vodka، sandbar، ...).
 # Jaxe
   by MrEikka |||   بواسطة MrEikka
 by MrEikka ||| بواسطة MrEikka
-AMD Radeon RX 6000 and newer ||| AMD Radeon RX 6000 وأحدث
 Choose a Jaxe release to download: ||| اختر إصدار Jaxe الذي تريد تنزيله:
 Choose the folder for Jaxe ||| اختر مجلد Jaxe
 Choose the new folder for Jaxe ||| اختر المجلد الجديد لـ Jaxe
@@ -1574,11 +1578,10 @@ Jaxe is already running. ||| Jaxe يعمل بالفعل.
 Jaxe or its launcher window is still open. Close them, then install again. ||| Jaxe أو نافذة اللانشر الخاصة به ما زالت مفتوحة. أغلقها، ثم ثبّت من جديد.
 No releases with a jaxe zip were found. ||| لم يُعثر على إصدارات تحتوي على ملف Jaxe مضغوط.
 Opening Jaxe's window... ||| جارٍ فتح نافذة Jaxe...
-Opens Jaxe's own window: every setting, the graphics card profile, shader compiling and its tools. ||| يفتح نافذة Jaxe الخاصة: كل الإعدادات، وملف تعريف كرت الشاشة، وبناء الشيدرات، وأدواته.
 Pick any Jaxe release. ||| اختر أي إصدار من Jaxe.
 Starting the game with your Jaxe settings. Its log is in the logs folder of Jaxe. ||| جارٍ تشغيل اللعبة بإعدادات Jaxe الخاصة بك. سجلها في مجلد logs داخل Jaxe.
 Starts the game with the settings saved in Jaxe's own window. ||| يشغّل اللعبة بالإعدادات المحفوظة في نافذة Jaxe الخاصة.
-Tip: the first time, open Jaxe Settings, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Play here starts the game with those settings. ||| نصيحة: في المرة الأولى، افتح إعدادات Jaxe، واختر مجلد اللعبة وملف تعريف كرت الشاشة، واضغط «لعب» هناك: يبني الشيدرات مرة واحدة. بعد ذلك يشغّل زر «لعب» هنا اللعبة بتلك الإعدادات.
+Tip: the first time, click the gear to open Jaxe's window, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Launch Game starts the game with those settings. ||| نصيحة: في المرة الأولى، اضغط على الترس لفتح نافذة Jaxe، واختر مجلد اللعبة وملف تعريف كرت الشاشة، واضغط «لعب» هناك: يبني الشيدرات مرة واحدة. بعد ذلك يشغّل زر «تشغيل اللعبة» اللعبة بتلك الإعدادات.
 the download is incomplete ({n0} of {n1} bytes). ||| التنزيل غير مكتمل ({n0} من {n1} بايت).
 the latest release has no jaxe zip. Use the Releases page. ||| أحدث إصدار لا يحتوي على ملف Jaxe مضغوط. استخدم صفحة الإصدارات.
 the zip has no jaxe launcher. ||| الملف المضغوط لا يحتوي على لانشر Jaxe.

@@ -498,7 +498,7 @@ PROFILE ||| PERFIL
 Quality ||| Qualidade
 RESOLUTION ||| RESOLUÇÃO
 Releases page ||| Página de versões
-Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Funciona sozinho. Instalar baixa o zip do FoxHound e o descompacta; Abrir FoxHound inicia o Foxhound.exe, que tem a própria janela de configurações (pressione F1 no jogo para as configurações dele).
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Funciona sozinho. Instalar baixa o zip do FoxHound e o descompacta; Iniciar jogo inicia o Foxhound.exe, que tem a própria janela de configurações (pressione F1 no jogo para as configurações dele).
 STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| PASTA DO STREAMLINE (para DLSS; bin\x64 do SDK Streamline da NVIDIA)
 Series S (faster) ||| Series S (mais rápido)
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| Inicia o Foxhound.exe. As configurações dele (resolução, DLSS, pastas...) ficam na própria janela.
@@ -644,7 +644,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| Iniciar ReVIctory
 Running... ||| Em execução...
 Choose a ReVIctory release to download: ||| Escolha uma versão do ReVIctory para baixar:
-Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| Install baixa o victory.exe na sua Pasta do jogo (em Configurações). Launch ReVIctory o inicia; Stop o encerra.
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| Install baixa o victory.exe na sua Pasta do jogo (em Configurações). Iniciar jogo o inicia; Parar jogo o encerra.
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Defina primeiro a Pasta do jogo em Configurações. O victory.exe será baixado nela.
 Delete victory.exe in folder ||| Excluir victory.exe na pasta
 Delete everything about ReVIctory ||| Excluir tudo sobre o ReVIctory
@@ -1314,10 +1314,14 @@ In all: {0} ||| No total: {0}
 Running now ||| Em execução agora
 Last played {0} ||| Última partida {0}
 Played {0} this time, {1} in all. ||| Jogou {0} desta vez, {1} no total.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| O Quick Play ainda não está configurado. Configure-o primeiro no Início.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} não está instalado. Instale-o primeiro na página Larp Based.
+{0} is not installed. Install it in the launcher first. ||| {0} não está instalado. Instale-o primeiro no launcher.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| Não existe nenhum runner chamado '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay ou o id de um runner (vodka, sandbar, ...).
 # Jaxe
   by MrEikka |||   por MrEikka
 by MrEikka ||| por MrEikka
-AMD Radeon RX 6000 and newer ||| AMD Radeon RX 6000 e mais recentes
 Choose a Jaxe release to download: ||| Escolha uma versão do Jaxe para baixar:
 Choose the folder for Jaxe ||| Escolha a pasta do Jaxe
 Choose the new folder for Jaxe ||| Escolha a nova pasta do Jaxe
@@ -1333,11 +1337,10 @@ Jaxe is already running. ||| O Jaxe já está em execução.
 Jaxe or its launcher window is still open. Close them, then install again. ||| O Jaxe ou a janela do launcher dele ainda está aberto. Feche-os e instale de novo.
 No releases with a jaxe zip were found. ||| Nenhuma versão com o zip do jaxe foi encontrada.
 Opening Jaxe's window... ||| Abrindo a janela do Jaxe...
-Opens Jaxe's own window: every setting, the graphics card profile, shader compiling and its tools. ||| Abre a janela do próprio Jaxe: todas as configurações, o perfil da placa de vídeo, a compilação de shaders e as ferramentas dele.
 Pick any Jaxe release. ||| Escolha qualquer versão do Jaxe.
 Starting the game with your Jaxe settings. Its log is in the logs folder of Jaxe. ||| Iniciando o jogo com suas configurações do Jaxe. O log fica na pasta logs do Jaxe.
 Starts the game with the settings saved in Jaxe's own window. ||| Inicia o jogo com as configurações salvas na janela do próprio Jaxe.
-Tip: the first time, open Jaxe Settings, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Play here starts the game with those settings. ||| Dica: na primeira vez, abra Configurações do Jaxe, escolha a pasta do jogo e o perfil da sua placa de vídeo e pressione Jogar lá: os shaders são compilados uma vez. Depois disso, Jogar aqui inicia o jogo com essas configurações.
+Tip: the first time, click the gear to open Jaxe's window, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Launch Game starts the game with those settings. ||| Dica: na primeira vez, clique na engrenagem para abrir a janela do Jaxe, escolha a pasta do jogo e o perfil da sua placa de vídeo e pressione Jogar lá: os shaders são compilados uma vez. Depois disso, Iniciar jogo inicia o jogo com essas configurações.
 the download is incomplete ({n0} of {n1} bytes). ||| o download está incompleto ({n0} de {n1} bytes).
 the latest release has no jaxe zip. Use the Releases page. ||| a versão mais recente não tem zip do jaxe. Use a página de versões.
 the zip has no jaxe launcher. ||| o zip não contém o launcher do jaxe.

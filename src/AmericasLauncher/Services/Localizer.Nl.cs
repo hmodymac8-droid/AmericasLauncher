@@ -491,7 +491,7 @@ PROFILE ||| PROFIEL
 Quality ||| Kwaliteit
 RESOLUTION ||| RESOLUTIE
 Releases page ||| Releasepagina
-Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Draait zelfstandig. Installeren downloadt de FoxHound-zip en pakt die uit; FoxHound openen start Foxhound.exe, dat een eigen instellingenvenster heeft (druk in het spel op F1 voor de instellingen).
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Draait zelfstandig. Installeren downloadt de FoxHound-zip en pakt die uit; Spel starten start Foxhound.exe, dat een eigen instellingenvenster heeft (druk in het spel op F1 voor de instellingen).
 STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| STREAMLINE-MAP (voor DLSS; bin\x64 van de Streamline SDK van NVIDIA)
 Series S (faster) ||| Series S (sneller)
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| Start Foxhound.exe. De instellingen (resolutie, DLSS, mappen ...) staan in het eigen venster.
@@ -637,7 +637,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| ReVIctory starten
 Running... ||| Bezig...
 Choose a ReVIctory release to download: ||| Kies een ReVIctory-release om te downloaden:
-Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| Installeren downloadt victory.exe naar je spelmap (ingesteld bij Instellingen). ReVIctory starten start hem; Stoppen beëindigt hem.
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| Installeren downloadt victory.exe naar je spelmap (ingesteld bij Instellingen). Spel starten start hem; Spel stoppen beëindigt hem.
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Stel eerst de spelmap in bij Instellingen. victory.exe wordt daarin gedownload.
 Delete victory.exe in folder ||| victory.exe in map verwijderen
 Delete everything about ReVIctory ||| Alles over ReVIctory verwijderen
@@ -1232,10 +1232,14 @@ In all: {0} ||| In totaal: {0}
 Running now ||| Draait nu
 Last played {0} ||| Laatst gespeeld {0}
 Played {0} this time, {1} in all. ||| Deze keer {0} gespeeld, {1} in totaal.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| Quick Play is nog niet ingesteld. Stel het eerst in op Home.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} is niet geïnstalleerd. Installeer het eerst op de pagina Larp Based.
+{0} is not installed. Install it in the launcher first. ||| {0} is niet geïnstalleerd. Installeer het eerst in de launcher.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| Er is geen runner met de naam '{0}'. Gebruik cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay of de id van een runner (vodka, sandbar, ...).
 # Jaxe
   by MrEikka |||   door MrEikka
 by MrEikka ||| door MrEikka
-AMD Radeon RX 6000 and newer ||| AMD Radeon RX 6000 en nieuwer
 Choose a Jaxe release to download: ||| Kies een Jaxe-release om te downloaden:
 Choose the folder for Jaxe ||| Kies de map voor Jaxe
 Choose the new folder for Jaxe ||| Kies de nieuwe map voor Jaxe
@@ -1251,11 +1255,10 @@ Jaxe is already running. ||| Jaxe draait al.
 Jaxe or its launcher window is still open. Close them, then install again. ||| Jaxe of het launchervenster is nog open. Sluit ze en installeer opnieuw.
 No releases with a jaxe zip were found. ||| Er zijn geen releases met een jaxe-zip gevonden.
 Opening Jaxe's window... ||| Jaxe-venster openen...
-Opens Jaxe's own window: every setting, the graphics card profile, shader compiling and its tools. ||| Opent het eigen venster van Jaxe: alle instellingen, het videokaartprofiel, het compileren van shaders en de tools.
 Pick any Jaxe release. ||| Kies een Jaxe-release.
 Starting the game with your Jaxe settings. Its log is in the logs folder of Jaxe. ||| Het spel start met je Jaxe-instellingen. Het log staat in de map logs van Jaxe.
 Starts the game with the settings saved in Jaxe's own window. ||| Start het spel met de instellingen die in het Jaxe-venster zijn opgeslagen.
-Tip: the first time, open Jaxe Settings, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Play here starts the game with those settings. ||| Tip: open de eerste keer Jaxe-instellingen, kies de spelmap en het profiel van je videokaart en druk daar op Spelen: de shaders worden één keer gecompileerd. Daarna start Spelen hier het spel met die instellingen.
+Tip: the first time, click the gear to open Jaxe's window, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Launch Game starts the game with those settings. ||| Tip: klik de eerste keer op het tandwiel om het venster van Jaxe te openen, kies de spelmap en het profiel van je videokaart en druk daar op Spelen: de shaders worden één keer gecompileerd. Daarna start Spel starten het spel met die instellingen.
 the download is incomplete ({n0} of {n1} bytes). ||| de download is onvolledig ({n0} van {n1} bytes).
 the latest release has no jaxe zip. Use the Releases page. ||| de nieuwste release heeft geen jaxe-zip. Gebruik de releasepagina.
 the zip has no jaxe launcher. ||| de zip bevat geen jaxe-launcher.

@@ -54,25 +54,24 @@ public partial class MainWindow
         }
     }
 
-    private void UpdateJaxeState()
+    /// <summary>The line under its name on Launch: what it is doing, else the last result, else where it is installed.</summary>
+    private string JaxeStatus =>
+        _jaxeBusy ? _jaxeProgress
+        : _jaxeNote ?? (JaxeInstalled
+            ? $"Installed in {JaxeRoot}" + (JaxeVersion.Length == 0 ? "" : $" (release v{JaxeVersion})")
+            : "Not installed yet. Click Install.");
+
+    private string _jaxeProgress = "";   // what it is doing while busy ("Downloading Jaxe...")
+
+    /// <summary>Shows what a running download or check is doing.</summary>
+    private void SetJaxeProgress(string text)
     {
-        if (JaxeStatusText == null) return;
-        var installed = JaxeInstalled;
-        if (!_jaxeBusy)
-        {
-            var version = JaxeVersion;
-            if (_jaxeNote != null) JaxeStatusText.Text = _jaxeNote;
-            else JaxeStatusText.Text = installed
-                ? $"Installed in {JaxeRoot}" + (version.Length == 0 ? "" : $" (release v{version})")
-                : "Not installed yet. Click Install.";
-        }
-        JaxeInstallButton.IsEnabled = !_jaxeBusy;
-        JaxeCheckButton.IsEnabled = !_jaxeBusy && installed;
-        JaxeOpenButton.IsEnabled = !_jaxeBusy && installed;
-        JaxePlayButton.IsEnabled = !_jaxeBusy && installed;
-        SetPagePill(JaxePill, JaxePillDot, JaxeLineDot, false, _jaxeBusy, installed);
-        SyncPageRunnerStates();   // its card and panel on the Launch page
+        _jaxeProgress = text;
+        UpdateJaxeState();
     }
+
+    /// <summary>Its card and panel on the Launch page follow its state (installed, busy, the status line).</summary>
+    private void UpdateJaxeState() => SyncPageRunnerStates();
 
     private sealed record JaxeRelease(string Tag, string Url, long Size, bool Prerelease);
 
@@ -120,13 +119,6 @@ public partial class MainWindow
         throw last ?? new InvalidOperationException("no answer");
     }
 
-    /// <summary>Install / Install ▾: the menu with Install last and Install old.</summary>
-    private void JaxeInstall_Click(object sender, RoutedEventArgs e)
-    {
-        if (!RequireGamePaths()) return;
-        JaxeInstallMenu.IsOpen = true;
-    }
-
     /// <summary>Install last: the newest stable release (GitHub's "latest" never returns a prerelease).</summary>
     private async void JaxeInstallLast_Click(object sender, RoutedEventArgs e)
     {
@@ -141,7 +133,7 @@ public partial class MainWindow
         if (_jaxeBusy) return;
         _jaxeBusy = true;
         _jaxeNote = null;
-        JaxeStatusText.Text = "Loading releases...";
+        SetJaxeProgress("Loading releases...");
         UpdateJaxeState();
         List<JaxeRelease> releases;
         try { releases = await JaxeReleasesAsync(latestOnly: false); }
@@ -200,7 +192,7 @@ public partial class MainWindow
         if (_jaxeBusy) return;
         _jaxeBusy = true;
         _jaxeNote = null;
-        JaxeStatusText.Text = "Downloading Jaxe...";
+        SetJaxeProgress("Downloading Jaxe...");
         UpdateJaxeState();
         var temp = Path.Combine(Path.GetTempPath(), "AmericasLauncher-jaxe-" + Guid.NewGuid().ToString("N"));
         try
@@ -221,7 +213,7 @@ public partial class MainWindow
             if (release.Size > 0 && got != release.Size)
                 throw new InvalidOperationException($"the download is incomplete ({got} of {release.Size} bytes).");
 
-            JaxeStatusText.Text = "Unpacking...";
+            SetJaxeProgress("Unpacking...");
             var unpacked = Path.Combine(temp, "x");
             await Task.Run(() => ZipFile.ExtractToDirectory(zip, unpacked));
             // The folder that holds jaxe.ps1 is the release (a zip may wrap everything in one folder).
@@ -300,7 +292,7 @@ public partial class MainWindow
         if (_jaxeBusy) return;
         _jaxeBusy = true;
         _jaxeNote = null;
-        JaxeStatusText.Text = "Checking for updates...";
+        SetJaxeProgress("Checking for updates...");
         UpdateJaxeState();
         try
         {
@@ -490,9 +482,7 @@ public partial class MainWindow
     private async void WatchJaxeWindowOpening(Process process)
     {
         _jaxeNote = "Opening Jaxe's window...";
-        JaxeOpenButton.IsEnabled = false;
         UpdateJaxeState();
-        JaxeOpenButton.IsEnabled = false;
         for (var waited = 0; waited < 60_000 && !process.HasExited; waited += 250)
         {
             process.Refresh();

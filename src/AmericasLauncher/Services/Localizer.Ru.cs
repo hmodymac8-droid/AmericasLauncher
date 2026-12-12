@@ -500,7 +500,7 @@ PROFILE ||| ПРОФИЛЬ
 Quality ||| Качество
 RESOLUTION ||| РАЗРЕШЕНИЕ
 Releases page ||| Страница релизов
-Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Работает автономно. Установить скачивает zip FoxHound и распаковывает его; Открыть FoxHound запускает Foxhound.exe, у которого есть своё окно настроек (в игре нажмите F1 для её настроек).
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Работает автономно. Установить скачивает zip FoxHound и распаковывает его; Запустить игру запускает Foxhound.exe, у которого есть своё окно настроек (в игре нажмите F1 для её настроек).
 STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| ПАПКА STREAMLINE (для DLSS; bin\x64 из SDK Streamline от NVIDIA)
 Series S (faster) ||| Series S (быстрее)
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| Запускает Foxhound.exe. Его настройки (разрешение, DLSS, папки...) находятся в его собственном окне.
@@ -646,7 +646,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| Запустить ReVIctory
 Running... ||| Выполняется...
 Choose a ReVIctory release to download: ||| Выберите версию ReVIctory для загрузки:
-Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| Install загружает victory.exe в папку игры (в Настройках). Launch ReVIctory запускает его; Stop останавливает.
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| Install загружает victory.exe в папку игры (в Настройках). Запустить игру запускает его; Остановить игру останавливает.
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Сначала укажите папку игры в Настройках. victory.exe будет загружен туда.
 Delete victory.exe in folder ||| Удалить victory.exe в папке
 Delete everything about ReVIctory ||| Удалить всё о ReVIctory
@@ -1316,10 +1316,14 @@ In all: {0} ||| Всего: {0}
 Running now ||| Запущено сейчас
 Last played {0} ||| Последний запуск {0}
 Played {0} this time, {1} in all. ||| В этот раз сыграно {0}, всего {1}.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| Быстрая игра ещё не настроена. Сначала настройте её на главной.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} не установлен. Сначала установите его на странице Larp Based.
+{0} is not installed. Install it in the launcher first. ||| {0} не установлен. Сначала установите его в лаунчере.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| Раннера с именем '{0}' нет. Используйте cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay или id раннера (vodka, sandbar, ...).
 # Jaxe
   by MrEikka |||   от MrEikka
 by MrEikka ||| от MrEikka
-AMD Radeon RX 6000 and newer ||| AMD Radeon RX 6000 и новее
 Choose a Jaxe release to download: ||| Выберите релиз Jaxe для скачивания:
 Choose the folder for Jaxe ||| Выберите папку для Jaxe
 Choose the new folder for Jaxe ||| Выберите новую папку для Jaxe
@@ -1335,11 +1339,10 @@ Jaxe is already running. ||| Jaxe уже запущен.
 Jaxe or its launcher window is still open. Close them, then install again. ||| Jaxe или его окно лаунчера всё ещё открыты. Закройте их и установите снова.
 No releases with a jaxe zip were found. ||| Релизы с архивом jaxe не найдены.
 Opening Jaxe's window... ||| Открытие окна Jaxe...
-Opens Jaxe's own window: every setting, the graphics card profile, shader compiling and its tools. ||| Открывает собственное окно Jaxe: все настройки, профиль видеокарты, компиляцию шейдеров и его инструменты.
 Pick any Jaxe release. ||| Выбрать любой релиз Jaxe.
 Starting the game with your Jaxe settings. Its log is in the logs folder of Jaxe. ||| Игра запускается с вашими настройками Jaxe. Её лог в папке logs у Jaxe.
 Starts the game with the settings saved in Jaxe's own window. ||| Запускает игру с настройками, сохранёнными в собственном окне Jaxe.
-Tip: the first time, open Jaxe Settings, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Play here starts the game with those settings. ||| Совет: в первый раз откройте «Настройки Jaxe», выберите папку игры и профиль своей видеокарты и нажмите там «Играть»: шейдеры скомпилируются один раз. После этого «Играть» здесь запускает игру с этими настройками.
+Tip: the first time, click the gear to open Jaxe's window, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Launch Game starts the game with those settings. ||| Совет: в первый раз нажмите на шестерёнку, чтобы открыть окно Jaxe, выберите папку игры и профиль своей видеокарты и нажмите там «Играть»: шейдеры скомпилируются один раз. После этого «Запустить игру» запускает игру с этими настройками.
 the download is incomplete ({n0} of {n1} bytes). ||| загрузка не завершена ({n0} из {n1} байт).
 the latest release has no jaxe zip. Use the Releases page. ||| в последнем релизе нет zip Jaxe. Используйте страницу релизов.
 the zip has no jaxe launcher. ||| в zip нет лаунчера jaxe.

@@ -490,7 +490,7 @@ PROFILE ||| PROFİL
 Quality ||| Kalite
 RESOLUTION ||| ÇÖZÜNÜRLÜK
 Releases page ||| Sürümler sayfası
-Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Bağımsız çalışır. Kur, FoxHound zip dosyasını indirir ve açar; FoxHound'u aç, kendi ayarlar penceresi olan Foxhound.exe'yi başlatır (ayarları için oyunda F1'e basın).
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Bağımsız çalışır. Kur, FoxHound zip dosyasını indirir ve açar; Oyunu başlat, kendi ayarlar penceresi olan Foxhound.exe'yi başlatır (ayarları için oyunda F1'e basın).
 STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| STREAMLINE KLASÖRÜ (DLSS için; NVIDIA'nın Streamline SDK'sının bin\x64 klasörü)
 Series S (faster) ||| Series S (daha hızlı)
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| Foxhound.exe'yi başlatır. Ayarları (çözünürlük, DLSS, klasörler...) kendi penceresinde.
@@ -636,7 +636,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| ReVIctory'yi başlat
 Running... ||| Çalışıyor...
 Choose a ReVIctory release to download: ||| İndirmek için bir ReVIctory sürümü seçin:
-Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| Install, victory.exe'yi Ayarlar'daki Oyun Klasörü'ne indirir. Launch ReVIctory'yi başlatır; Stop durdurur.
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| Install, victory.exe'yi Ayarlar'daki Oyun Klasörü'ne indirir. Oyunu başlat onu başlatır; Oyunu durdur durdurur.
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Önce Ayarlar'da Oyun Klasörü'nü seçin. victory.exe oraya indirilir.
 Delete victory.exe in folder ||| Klasördeki victory.exe'yi sil
 Delete everything about ReVIctory ||| ReVIctory hakkında her şeyi sil
@@ -1306,10 +1306,14 @@ In all: {0} ||| Toplam: {0}
 Running now ||| Şu an çalışıyor
 Last played {0} ||| Son oynama {0}
 Played {0} this time, {1} in all. ||| Bu sefer {0} oynandı, toplam {1}.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| Hızlı Oyna henüz ayarlanmadı. Önce Ana Sayfa'da ayarlayın.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} kurulu değil. Önce Larp Based sayfasından kurun.
+{0} is not installed. Install it in the launcher first. ||| {0} kurulu değil. Önce başlatıcıdan kurun.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| '{0}' adında bir çalıştırıcı yok. cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay ya da bir çalıştırıcının id'sini (vodka, sandbar, ...) kullanın.
 # Jaxe
   by MrEikka |||   MrEikka tarafından
 by MrEikka ||| MrEikka tarafından
-AMD Radeon RX 6000 and newer ||| AMD Radeon RX 6000 ve üstü
 Choose a Jaxe release to download: ||| İndirmek için bir Jaxe sürümü seçin:
 Choose the folder for Jaxe ||| Jaxe için klasörü seçin
 Choose the new folder for Jaxe ||| Jaxe için yeni klasörü seçin
@@ -1325,11 +1329,10 @@ Jaxe is already running. ||| Jaxe zaten çalışıyor.
 Jaxe or its launcher window is still open. Close them, then install again. ||| Jaxe ya da başlatıcı penceresi hâlâ açık. Kapatın, sonra yeniden kurun.
 No releases with a jaxe zip were found. ||| jaxe zip'i içeren hiçbir sürüm bulunamadı.
 Opening Jaxe's window... ||| Jaxe penceresi açılıyor...
-Opens Jaxe's own window: every setting, the graphics card profile, shader compiling and its tools. ||| Jaxe'in kendi penceresini açar: tüm ayarlar, ekran kartı profili, shader derleme ve araçları.
 Pick any Jaxe release. ||| Herhangi bir Jaxe sürümünü seçin.
 Starting the game with your Jaxe settings. Its log is in the logs folder of Jaxe. ||| Oyun Jaxe ayarlarınızla başlatılıyor. Günlüğü Jaxe'in logs klasöründe.
 Starts the game with the settings saved in Jaxe's own window. ||| Oyunu Jaxe'in kendi penceresinde kaydedilen ayarlarla başlatır.
-Tip: the first time, open Jaxe Settings, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Play here starts the game with those settings. ||| İpucu: ilk seferde Jaxe Ayarları'nı açın, oyun klasörünü ve ekran kartınızın profilini seçip orada Oyna'ya basın: shader'lar bir kez derlenir. Bundan sonra buradaki Oyna oyunu bu ayarlarla başlatır.
+Tip: the first time, click the gear to open Jaxe's window, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Launch Game starts the game with those settings. ||| İpucu: ilk seferde Jaxe penceresini açmak için dişli simgesine tıklayın, oyun klasörünü ve ekran kartınızın profilini seçip orada Oyna'ya basın: shader'lar bir kez derlenir. Bundan sonra Oyunu başlat oyunu bu ayarlarla başlatır.
 the download is incomplete ({n0} of {n1} bytes). ||| indirme eksik ({n0} / {n1} bayt).
 the latest release has no jaxe zip. Use the Releases page. ||| en son sürümde jaxe zip'i yok. Sürümler sayfasını kullanın.
 the zip has no jaxe launcher. ||| zip'te jaxe başlatıcısı yok.

@@ -488,7 +488,7 @@ PROFILE ||| โปรไฟล์
 Quality ||| คุณภาพ
 RESOLUTION ||| ความละเอียด
 Releases page ||| หน้าเผยแพร่เวอร์ชัน
-Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| ทำงานแยกได้เอง ปุ่มติดตั้งจะดาวน์โหลดและแตกไฟล์ ZIP ของ FoxHound ส่วนปุ่มเปิด FoxHound จะเปิด Foxhound.exe ซึ่งมีหน้าตั้งค่าของตัวเอง (กด F1 ในเกมเพื่อตั้งค่า)
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| ทำงานแยกได้เอง ปุ่มติดตั้งจะดาวน์โหลดและแตกไฟล์ ZIP ของ FoxHound ส่วนปุ่มเปิดเกม จะเปิด Foxhound.exe ซึ่งมีหน้าตั้งค่าของตัวเอง (กด F1 ในเกมเพื่อตั้งค่า)
 STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| โฟลเดอร์ STREAMLINE (สำหรับ DLSS; bin\x64 ของ NVIDIA Streamline SDK)
 Series S (faster) ||| Series S (เร็วกว่า)
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| เปิด Foxhound.exe โดยมีการตั้งค่าความละเอียด DLSS และโฟลเดอร์ต่าง ๆ ในหน้าต่างของตัวเอง
@@ -629,7 +629,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| เปิด ReVIctory
 Running... ||| กำลังทำงาน...
 Choose a ReVIctory release to download: ||| เลือกเวอร์ชัน ReVIctory ที่ต้องการดาวน์โหลด:
-Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| ปุ่มติดตั้งจะดาวน์โหลด victory.exe ไปยังโฟลเดอร์เกมที่กำหนดในหน้าตั้งค่า ปุ่มเปิด ReVIctory จะเริ่มทำงาน และปุ่มหยุดจะปิดการทำงาน
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| ปุ่มติดตั้งจะดาวน์โหลด victory.exe ไปยังโฟลเดอร์เกมที่กำหนดในหน้าตั้งค่า ปุ่มเปิดเกมจะเริ่มทำงาน และปุ่มหยุดเกมจะปิดการทำงาน
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| กำหนดโฟลเดอร์เกมในหน้าตั้งค่าก่อน ระบบจะดาวน์โหลด victory.exe ไปไว้ที่นั่น
 Delete victory.exe in folder ||| ลบ victory.exe ในโฟลเดอร์
 Delete everything about ReVIctory ||| ลบข้อมูลทั้งหมดของ ReVIctory
@@ -1307,10 +1307,14 @@ In all: {0} ||| รวมทั้งหมด: {0}
 Running now ||| กำลังทำงาน
 Last played {0} ||| เล่นล่าสุด {0}
 Played {0} this time, {1} in all. ||| ครั้งนี้เล่น {0} รวมทั้งหมด {1}
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| ยังไม่ได้ตั้งค่าเล่นด่วน ตั้งค่าที่หน้าหลักก่อน
+{0} is not installed. Install it on the Larp Based page first. ||| {0} ยังไม่ได้ติดตั้ง ติดตั้งที่หน้า Larp Based ก่อน
+{0} is not installed. Install it in the launcher first. ||| {0} ยังไม่ได้ติดตั้ง ติดตั้งในตัวเปิดก่อน
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| ไม่มีรันเนอร์ชื่อ '{0}' ใช้ cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay หรือ id ของรันเนอร์ (vodka, sandbar, ...)
 # Jaxe
   by MrEikka |||   โดย MrEikka
 by MrEikka ||| โดย MrEikka
-AMD Radeon RX 6000 and newer ||| AMD Radeon RX 6000 ขึ้นไป
 Choose a Jaxe release to download: ||| เลือกเวอร์ชัน Jaxe ที่ต้องการดาวน์โหลด:
 Choose the folder for Jaxe ||| เลือกโฟลเดอร์สำหรับ Jaxe
 Choose the new folder for Jaxe ||| เลือกโฟลเดอร์ใหม่สำหรับ Jaxe
@@ -1326,11 +1330,10 @@ Jaxe is already running. ||| Jaxe กำลังทำงานอยู่แ�
 Jaxe or its launcher window is still open. Close them, then install again. ||| Jaxe หรือหน้าต่างตัวเปิดของมันยังเปิดอยู่ ปิดก่อน แล้วติดตั้งอีกครั้ง
 No releases with a jaxe zip were found. ||| ไม่พบเวอร์ชันที่มีไฟล์ ZIP ของ Jaxe
 Opening Jaxe's window... ||| กำลังเปิดหน้าต่าง Jaxe...
-Opens Jaxe's own window: every setting, the graphics card profile, shader compiling and its tools. ||| เปิดหน้าต่างของ Jaxe เอง: การตั้งค่าทั้งหมด โปรไฟล์การ์ดจอ การคอมไพล์เชเดอร์ และเครื่องมือต่าง ๆ
 Pick any Jaxe release. ||| เลือก Jaxe ได้ทุกเวอร์ชัน
 Starting the game with your Jaxe settings. Its log is in the logs folder of Jaxe. ||| กำลังเริ่มเกมด้วยการตั้งค่า Jaxe ของคุณ ล็อกอยู่ในโฟลเดอร์ logs ของ Jaxe
 Starts the game with the settings saved in Jaxe's own window. ||| เริ่มเกมด้วยการตั้งค่าที่บันทึกไว้ในหน้าต่างของ Jaxe
-Tip: the first time, open Jaxe Settings, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Play here starts the game with those settings. ||| เคล็ดลับ: ครั้งแรก ให้เปิดตั้งค่า Jaxe เลือกโฟลเดอร์เกมและโปรไฟล์การ์ดจอของคุณ แล้วกดเล่นที่นั่น ระบบจะคอมไพล์เชเดอร์ครั้งเดียว หลังจากนั้นปุ่มเล่นที่นี่จะเริ่มเกมด้วยการตั้งค่านั้น
+Tip: the first time, click the gear to open Jaxe's window, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Launch Game starts the game with those settings. ||| เคล็ดลับ: ครั้งแรก ให้คลิกรูปเฟืองเพื่อเปิดหน้าต่าง Jaxe เลือกโฟลเดอร์เกมและโปรไฟล์การ์ดจอของคุณ แล้วกดเล่นที่นั่น ระบบจะคอมไพล์เชเดอร์ครั้งเดียว หลังจากนั้นปุ่มเปิดเกมจะเริ่มเกมด้วยการตั้งค่านั้น
 the download is incomplete ({n0} of {n1} bytes). ||| ดาวน์โหลดไม่ครบ ({n0} จาก {n1} ไบต์)
 the latest release has no jaxe zip. Use the Releases page. ||| เวอร์ชันล่าสุดไม่มีไฟล์ ZIP ของ Jaxe ใช้หน้าเผยแพร่เวอร์ชันแทน
 the zip has no jaxe launcher. ||| ไฟล์ ZIP ไม่มีตัวเปิดของ Jaxe

@@ -483,7 +483,7 @@ PROFILE ||| 配置檔案
 Quality ||| 品質
 RESOLUTION ||| 解析度
 Releases page ||| 釋出頁面
-Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| 獨立執行。安裝會下載 FoxHound 壓縮包並解壓；開啟 FoxHound 會啟動 Foxhound.exe，它有自己的設定視窗（在遊戲中按 F1 開啟其設定）。
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| 獨立執行。安裝會下載 FoxHound 壓縮包並解壓；啟動遊戲 會啟動 Foxhound.exe，它有自己的設定視窗（在遊戲中按 F1 開啟其設定）。
 STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| STREAMLINE 資料夾（用於 DLSS；NVIDIA Streamline SDK 的 bin\x64）
 Series S (faster) ||| Series S（更快）
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| 啟動 Foxhound.exe。其設定（解析度、DLSS、資料夾等）在其自己的視窗中。
@@ -677,7 +677,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| 啟動 ReVIctory
 Running... ||| 執行中...
 Choose a ReVIctory release to download: ||| 選擇要下載的 ReVIctory 版本：
-Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| 安裝會將 victory.exe 下載到設定中的遊戲資料夾。啟動 ReVIctory 會執行它；停止會結束它。
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| 安裝會將 victory.exe 下載到設定中的遊戲資料夾。啟動遊戲會執行它；停止遊戲會結束它。
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| 請先在設定中選擇遊戲資料夾，victory.exe 將下載到那裡。
 Delete victory.exe in folder ||| 刪除資料夾中的 victory.exe
 Delete everything about ReVIctory ||| 刪除有關 ReVIctory 的所有內容
@@ -1312,10 +1312,14 @@ In all: {0} ||| 總計：{0}
 Running now ||| 正在執行
 Last played {0} ||| 上次遊玩 {0}
 Played {0} this time, {1} in all. ||| 本次遊玩 {0}，總計 {1}。
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| 尚未設定快速遊戲。請先在首頁設定。
+{0} is not installed. Install it on the Larp Based page first. ||| {0} 尚未安裝。請先在 Larp Based 頁面安裝。
+{0} is not installed. Install it in the launcher first. ||| {0} 尚未安裝。請先在啟動器中安裝。
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| 沒有名為 '{0}' 的執行器。請使用 cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay 或執行器 id（vodka、sandbar、...）。
 # Jaxe
   by MrEikka |||   作者：MrEikka
 by MrEikka ||| 作者：MrEikka
-AMD Radeon RX 6000 and newer ||| AMD Radeon RX 6000 及更新型號
 Choose a Jaxe release to download: ||| 選擇要下載的 Jaxe 版本：
 Choose the folder for Jaxe ||| 選擇 Jaxe 的資料夾
 Choose the new folder for Jaxe ||| 選擇 Jaxe 的新資料夾
@@ -1331,11 +1335,10 @@ Jaxe is already running. ||| Jaxe 已在執行。
 Jaxe or its launcher window is still open. Close them, then install again. ||| Jaxe 或其啟動器視窗仍開啟中。請關閉後再重新安裝。
 No releases with a jaxe zip were found. ||| 未找到包含 jaxe zip 的版本。
 Opening Jaxe's window... ||| 正在開啟 Jaxe 視窗...
-Opens Jaxe's own window: every setting, the graphics card profile, shader compiling and its tools. ||| 開啟 Jaxe 自己的視窗：全部設定、顯示卡設定檔、著色器編譯及其工具。
 Pick any Jaxe release. ||| 選擇任意 Jaxe 版本。
 Starting the game with your Jaxe settings. Its log is in the logs folder of Jaxe. ||| 正在使用你的 Jaxe 設定啟動遊戲。記錄位於 Jaxe 的 logs 資料夾。
 Starts the game with the settings saved in Jaxe's own window. ||| 使用 Jaxe 自己視窗中儲存的設定啟動遊戲。
-Tip: the first time, open Jaxe Settings, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Play here starts the game with those settings. ||| 提示：首次使用時，請開啟 Jaxe 設定，選擇遊戲資料夾和你的顯示卡設定檔，並在那裡點擊開始遊戲：著色器只會編譯一次。之後，這裡的開始遊戲會使用這些設定啟動遊戲。
+Tip: the first time, click the gear to open Jaxe's window, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Launch Game starts the game with those settings. ||| 提示：首次使用時，請點擊齒輪開啟 Jaxe 視窗，選擇遊戲資料夾和你的顯示卡設定檔，並在那裡點擊開始遊戲：著色器只會編譯一次。之後，「啟動遊戲」會使用這些設定啟動遊戲。
 the download is incomplete ({n0} of {n1} bytes). ||| 下載不完整（{n0} / {n1} 位元組）。
 the latest release has no jaxe zip. Use the Releases page. ||| 最新版本沒有 jaxe zip。請使用釋出頁面。
 the zip has no jaxe launcher. ||| 壓縮檔中沒有 jaxe 啟動器。

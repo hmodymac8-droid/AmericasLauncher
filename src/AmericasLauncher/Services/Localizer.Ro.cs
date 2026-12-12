@@ -460,7 +460,7 @@ PROFILE ||| PROFIL
 Quality ||| Calitate
 RESOLUTION ||| REZOLUȚIE
 Releases page ||| Pagina versiunilor
-Runs standalone. Install downloads the FoxHound zip and unpacks it; Open FoxHound starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Rulează independent. „Instalează” descarcă arhiva zip FoxHound și o dezarhivează; „Deschide FoxHound” pornește Foxhound.exe, care are propria fereastră de setări (apăsați F1 în joc pentru setările lui).
+Runs standalone. Install downloads the FoxHound zip and unpacks it; Launch Game starts Foxhound.exe, which has its own settings window (press F1 in the game for its settings). ||| Rulează independent. „Instalează” descarcă arhiva zip FoxHound și o dezarhivează; „Lansează jocul” pornește Foxhound.exe, care are propria fereastră de setări (apăsați F1 în joc pentru setările lui).
 STREAMLINE FOLDER (for DLSS; bin\x64 of NVIDIA's Streamline SDK) ||| FOLDER STREAMLINE (pentru DLSS; bin\x64 din SDK-ul Streamline al NVIDIA)
 Series S (faster) ||| Series S (mai rapid)
 Starts Foxhound.exe. Its settings (resolution, DLSS, folders ...) are in its own window. ||| Pornește Foxhound.exe. Setările lui (rezoluție, DLSS, foldere ...) sunt în propria fereastră.
@@ -600,7 +600,7 @@ WARNING: This warning applies to ALL mods in this list. The mods are the respons
 Launch ReVIctory ||| Lansează ReVIctory
 Running... ||| Rulează...
 Choose a ReVIctory release to download: ||| Alegeți o versiune ReVIctory de descărcat:
-Install downloads victory.exe into your Game Folder (set in Settings). Launch ReVIctory starts it; Stop ends it. ||| „Instalează” descarcă victory.exe în folderul jocului (setat în Setări). „Lansează ReVIctory” îl pornește; „Oprește” îl încheie.
+Install downloads victory.exe into your Game Folder (set in Settings). Launch Game starts it; Stop Game ends it. ||| „Instalează” descarcă victory.exe în folderul jocului (setat în Setări). „Lansează jocul” îl pornește; „Oprește jocul” îl încheie.
 Set the Game Folder in Settings first. victory.exe is downloaded into it. ||| Setați mai întâi folderul jocului în Setări. În el se descarcă victory.exe.
 Delete victory.exe in folder ||| Șterge victory.exe din folder
 Delete everything about ReVIctory ||| Șterge tot ce ține de ReVIctory
@@ -1556,10 +1556,14 @@ In all: {0} ||| În total: {0}
 Running now ||| Rulează acum
 Last played {0} ||| Ultima dată jucat {0}
 Played {0} this time, {1} in all. ||| Ați jucat {0} de data aceasta, {1} în total.
+# Start from a shortcut (--play)
+Quick Play is not set up yet. Set it up on Home first. ||| Joc rapid nu este încă configurat. Configurați-l mai întâi pe pagina principală.
+{0} is not installed. Install it on the Larp Based page first. ||| {0} nu este instalat. Instalați-l mai întâi pe pagina Larp Based.
+{0} is not installed. Install it in the launcher first. ||| {0} nu este instalat. Instalați-l mai întâi în lansator.
+There is no runner called '{0}'. Use cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay or a runner's id (vodka, sandbar, ...). ||| Nu există niciun runner numit '{0}'. Folosiți cnf-original, cnf-community, cnf-amd, cnf-gimzzy, quickplay sau id-ul unui runner (vodka, sandbar, ...).
 # Jaxe
   by MrEikka |||   de MrEikka
 by MrEikka ||| de MrEikka
-AMD Radeon RX 6000 and newer ||| AMD Radeon RX 6000 și mai noi
 Choose a Jaxe release to download: ||| Alegeți o versiune Jaxe de descărcat:
 Choose the folder for Jaxe ||| Alegeți folderul pentru Jaxe
 Choose the new folder for Jaxe ||| Alegeți folderul nou pentru Jaxe
@@ -1575,11 +1579,10 @@ Jaxe is already running. ||| Jaxe rulează deja.
 Jaxe or its launcher window is still open. Close them, then install again. ||| Jaxe sau fereastra lui de lansare este încă deschisă. Închideți-le, apoi instalați din nou.
 No releases with a jaxe zip were found. ||| Nu s-au găsit versiuni cu arhiva zip Jaxe.
 Opening Jaxe's window... ||| Se deschide fereastra Jaxe...
-Opens Jaxe's own window: every setting, the graphics card profile, shader compiling and its tools. ||| Deschide fereastra proprie a Jaxe: toate setările, profilul plăcii video, compilarea shaderelor și instrumentele sale.
 Pick any Jaxe release. ||| Alegeți orice versiune Jaxe.
 Starting the game with your Jaxe settings. Its log is in the logs folder of Jaxe. ||| Jocul pornește cu setările Jaxe. Jurnalul este în folderul logs al Jaxe.
 Starts the game with the settings saved in Jaxe's own window. ||| Pornește jocul cu setările salvate în fereastra proprie a Jaxe.
-Tip: the first time, open Jaxe Settings, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Play here starts the game with those settings. ||| Sfat: prima dată, deschideți Setări Jaxe, alegeți folderul jocului și profilul plăcii video și apăsați Joacă acolo: shaderele se compilează o singură dată. După aceea, Joacă de aici pornește jocul cu acele setări.
+Tip: the first time, click the gear to open Jaxe's window, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Launch Game starts the game with those settings. ||| Sfat: prima dată, faceți clic pe rotiță pentru a deschide fereastra Jaxe, alegeți folderul jocului și profilul plăcii video și apăsați Joacă acolo: shaderele se compilează o singură dată. După aceea, Lansează jocul pornește jocul cu acele setări.
 the download is incomplete ({n0} of {n1} bytes). ||| descărcarea este incompletă ({n0} din {n1} octeți).
 the latest release has no jaxe zip. Use the Releases page. ||| cea mai nouă versiune nu are arhivă zip Jaxe. Folosiți pagina versiunilor.
 the zip has no jaxe launcher. ||| arhiva zip nu conține lansatorul Jaxe.

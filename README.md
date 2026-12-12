@@ -110,7 +110,7 @@ The launcher updates itself: it checks for a new version on startup, and the opt
 <table>
   <tr>
     <td width="50%" valign="top"><b>🏠 Home</b><br>Opens on <b>Quick Play</b>, with <b>Recommended Runners for now</b> per graphics card and the <b>Planned / Future Updates</b> list under it. The <b>Release Notes</b> have their own page in the sidebar.</td>
-    <td width="50%" valign="top"><b>🚀 Launch</b><br>Four pages under <b>Launch</b>: <b>Larp Based Runners</b>, <b>Darner</b>, <b>FoxHound</b> and <b>ReVIctory</b>. See <a href="#the-launch-pages">The Launch pages</a>.</td>
+    <td width="50%" valign="top"><b>🚀 Launch</b><br>The runner cards on <b>Launch</b> (<b>FoxHound</b> and <b>ReVIctory</b> among them) and two pages under it: <b>Larp Based Runners</b> and <b>Darner</b>. See <a href="#the-launch-pages">The Launch pages</a>.</td>
   </tr>
   <tr>
     <td valign="top"><b>💾 Save and Mods</b><br>Shows the save and mod folders of each runner. See <a href="#save-and-mods">Save and Mods</a>.</td>
@@ -130,7 +130,7 @@ The launcher updates itself: it checks for a new version on startup, and the opt
 
 **1. Set up your game.** Open **Settings** in the left sidebar. Pick your **Game Folder** (the folder with your unpacked game files) and your **Game Executable**.
 
-**2. Pick a runner.** Open **Launch** in the sidebar and choose the page you want: **Larp Based Runners**, **Darner**, **FoxHound** or **ReVIctory**.
+**2. Pick a runner.** Open **Launch** in the sidebar and select a runner card (**FoxHound** and **ReVIctory** are cards there), or open one of the pages under it: **Larp Based Runners** or **Darner**.
 
 **3. Install and play.** Each page has its own **Install** / **Check for updates** and **Play** buttons. Read the log box at the bottom of the page to follow what the launcher is doing. Click **Stop** (or **Stop Game**) to close the game.
 
@@ -144,8 +144,8 @@ The launcher updates itself: it checks for a new version on startup, and the opt
 |---|---|
 | **Larp Based Runners** | Four cards: Larpcity (Community), Larp-AMD, Original CNF and Vodka. See below. |
 | **Darner** | Darner (Old Nvidia-VIctory) has its own page with **Install last** (newest `darner.exe` from the [releases](https://git.gtahub.st/TrustNo1/Darner/releases)) and **Install old** (pick an earlier release). **Check for updates** tells you if there is a newer one, and **Play with Framegen** starts the game. Once in the game, press **F1** for the game's own settings menu. |
-| **FoxHound** | Runs as a separate program. **Install** downloads its zip from the latest release and unpacks it. **Open FoxHound** starts `Foxhound.exe`, which has its own settings window. |
-| **ReVIctory** | Has its own page under **Launch**, with the same install, update and play steps as the other pages. |
+| **FoxHound** | A card on the **Launch** page. Runs as a separate program. **Install** downloads its zip from the latest release and unpacks it. **Launch Game** starts `Foxhound.exe`, which has its own settings window. **Settings** opens the same settings in the launcher. |
+| **ReVIctory** | A card on the **Launch** page, with the same install, update and play steps as the other runners. Its log and input line are under the buttons, and the gear holds its delete options. |
 
 ### Larp Based Runners
 
@@ -241,6 +241,22 @@ Settings has four tabs: **Launcher updates**, **Game**, **Runners & Storage** an
 | **Recommended Settings & Launch Options** | What each runner's project recommends, for the GPU you choose on the Launch page. Your own launch options win over the recommended ones. |
 | **Storage & Cache** | Shows the disk space used by installed runners and the shader cache. **Cool Start (Reset)** removes all installed runners, the pipeline cache, the CNF runner folders and the ReVIctory folder, and clears the saved install state. Your Game Folder and Game Executable settings are kept, and so are the saves (`data`) and `mods` folders of every runner. In a runners folder you chose yourself, only the launcher's `sources` folder is removed. |
 | **Review Before Build** | Splits Install / Update into two steps: **Update Source** downloads the runner's code without building it, and **Build** builds the downloaded code. This lets you check the code before it is built. |
+
+### Start a runner from a shortcut
+
+The launcher can start a runner directly, for example from a desktop shortcut or a non-Steam game in Steam (for Steam Remote Play). It does the same as the Play button: the Series S/X choice, HDR and monitor placement. A shortcut keeps working after you move the CNF folder.
+
+```
+AmericasLauncher.exe --play cnf-community --console x --exit-on-close
+```
+
+| Option | What it does |
+|---|---|
+| `--play <runner>` | `cnf-original`, `cnf-community`, `cnf-amd`, `cnf-gimzzy`, `quickplay` (the runner set up in Quick Play on Home), or a runner id from the Launch list: `vodka`, `sandbar`, `victory-bogdy`, `custom`, `custom2`, `custom3`, `nvidia` (Darner), `foxhound`, `revictory`. |
+| `--console s` / `--console x` | Series S or Series X, for CNF and Vodka. It applies to this start only; your saved choice stays as it is. |
+| `--exit-on-close` | Closes the launcher when the game exits, so Steam sees the session end. Works with CNF and the runners on the Launch list. |
+
+In Steam: **Add a Game → Add a Non-Steam Game**, pick `AmericasLauncher.exe`, then in its **Properties** put the options in **Launch Options**. When the launcher is started this way, Auto Update waits until the next normal start.
 
 ## Building from source
 
