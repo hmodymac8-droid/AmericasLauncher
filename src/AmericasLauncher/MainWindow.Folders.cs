@@ -49,6 +49,9 @@ public partial class MainWindow
         // Vodka: its folder (%LOCALAPPDATA%\larp by default). Add local folder is shown but not active yet.
         AddFolderSection("Vodka", RunnerService.VodkaRootDirectory, null, null, MoveVodkaFolder, addEnabled: false);
 
+        // MiniXS: its folder (MiniXS.exe, runtimes, logs and saves). Move folder moves it and Install then uses the new place.
+        AddFolderSection("MiniXS", MiniXsService.Dir, null, null, MoveMiniXsFolder, addEnabled: false);
+
         AddFolderSection("FoxHound", FoxHoundRoot, null,
             () =>
             {

@@ -486,6 +486,9 @@
                                 <DockPanel>
                                     <TextBlock Style="{StaticResource NavIcon}" Text="&#xE768;"/>
                                     <TextBlock Text="Launch" VerticalAlignment="Center"/>
+                                    <Border DockPanel.Dock="Right" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,4,0" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                        <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
+                                    </Border>
                                 </DockPanel>
                             </RadioButton>
                             <Button x:Name="LaunchGroupToggle" Style="{StaticResource SidebarIconButton}" Width="28" Height="28"

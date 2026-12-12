@@ -31,6 +31,9 @@ public sealed class AppConfig
     /// <summary>Sidebar: the runner pages under Launch are folded away.</summary>
     public bool LaunchMenuCollapsed { get; set; }
     public string ReVIctoryFolder { get; set; } = "";
+
+    /// <summary>The folder MiniXS lives in (a minixs folder inside it). Empty = %LocalAppData%.</summary>
+    public string MiniXsFolder { get; set; } = "";
     public string FoxHoundFolder { get; set; } = "";
 
     /// <summary>Darner page: the release tag of the darner.exe that was downloaded.</summary>

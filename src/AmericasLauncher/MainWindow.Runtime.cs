@@ -28,6 +28,7 @@ public partial class MainWindow
         new("amd", "Larp-AMD", () => CnfAmdFolder, @"bin\larp.exe", "bin"),
         new("gimzzy", "Gimzzy", () => CnfGimzzyFolder, @"bin\launch.ps1", "bin"),
         new("vodka", "Vodka", () => { var p = RuntimeVodkaProfile(); return p == null ? null : VodkaOutputDir(p); }, "vodka.exe", ""),
+        new("minixs", "MiniXS", () => MiniXsService.Dir, "MiniXS.exe", ""),
     ];
 
     private async Task RefreshRuntimePageAsync()
@@ -184,6 +185,12 @@ public partial class MainWindow
     {
         var profile = RuntimeVodkaProfile();
         if (profile == null) { show("Vodka profile not found; its source supplies the runtime script."); return false; }
+        if (runner.Id == "minixs")
+        {
+            // Downloads straight into the MiniXS folder, at the paths MiniXS reads (as its Runtime dialog does).
+            Directory.CreateDirectory(MiniXsService.Dir);
+            return await DownloadVodkaRuntimesAsync(profile, new[] { component }, show, MiniXsService.Dir);
+        }
         var folder = runner.Folder();
         if (string.IsNullOrWhiteSpace(folder) || !Directory.Exists(folder)) { show("The runner folder was not found."); return false; }
 
@@ -239,6 +246,15 @@ public partial class MainWindow
     private static bool TryRuntimeSet(string runnerId, Dictionary<string, RuntimeCheck.RuntimeSet> manifest, out RuntimeCheck.RuntimeSet set)
     {
         if (runnerId == "vodka") return manifest.TryGetValue("vodka", out set!);
+        if (runnerId == "minixs")
+        {
+            // MiniXS: the components of its own list (the same files as the MiniXS runtime dialog).
+            set = null!;
+            if (!manifest.TryGetValue("vodka", out var vodkaSet)) return false;
+            var keys = MiniXsService.Runtimes.Select(r => r.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            set = new RuntimeCheck.RuntimeSet(runnerId, vodkaSet.Files.Where(f => keys.Contains(f.Component)).ToList());
+            return true;
+        }
         set = null!;
         if (!manifest.TryGetValue("larpcity", out var layout) || !manifest.TryGetValue("vodka", out var vodka)) return false;
         var scriptNames = new HashSet<string>(vodka.Files.Select(f => FileName(f.Path)), StringComparer.OrdinalIgnoreCase);

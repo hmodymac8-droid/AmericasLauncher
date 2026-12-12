@@ -54,6 +54,7 @@ public partial class MainWindow : Window
         LauncherUpdateStatusText.Text = $"Current version: v{version}";
 
         _config = _configService.Load();
+        MiniXsService.BaseFolder = _config.MiniXsFolder;
         ApplySidebarState(animate: false);
         Loaded += (_, _) => StartSidebarGlow();
         _configService.SaveFailed += ConfigSaveFailed;

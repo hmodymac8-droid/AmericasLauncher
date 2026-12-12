@@ -17,6 +17,9 @@ namespace AmericasLauncher;
 public partial class MainWindow
 {
     private bool _mxRunning;
+
+    /// <summary>The result of the last Check for updates; it stays on the status line until the next install or check.</summary>
+    private string? _mxCheckNote;
     private bool _mxBusy;
 
     /// <summary>Whether the Direct3D Agility SDK is there (MiniXS cannot start without it). Set by RefreshMiniXsPageAsync.</summary>
@@ -37,6 +40,7 @@ public partial class MainWindow
         else if (!ready) MiniXsStatusText.Text = $"Installed: {state.Tag ?? "unknown"}. Download the Direct3D Agility SDK in Runtime first, Play stays off until then.";
         else if (!hasGame) MiniXsStatusText.Text = $"Installed: {state.Tag ?? "unknown"}. Set the Game Executable in Settings.";
         else MiniXsStatusText.Text = $"Installed: {state.Tag ?? "unknown"} ({(state.Channel == "stable" ? "Stable" : "Selected version")})";
+        if (_mxCheckNote != null) MiniXsStatusText.Text = _mxCheckNote;
 
         if (Selected is { } shown && IsMiniXs(shown)) UpdatePageRunnerUi();
     }
@@ -98,8 +102,15 @@ public partial class MainWindow
         Log($"MiniXS: play {MiniXsGameExe} ({(state.SeriesS ? "Series S" : "Series X")})");
         try
         {
+            // MiniXS keeps its logs, saves and cache in its own folder, not in %LocalAppData%\victory.
+            var env = new Dictionary<string, string?>
+            {
+                ["VICTORY_HOME"] = MiniXsService.Dir,
+                ["VICTORY_DATA_DIR"] = Path.Combine(MiniXsService.Dir, "data"),
+                ["VICTORY_CACHE_DIR"] = Path.Combine(MiniXsService.Dir, "cache"),
+            };
             await ProcessRunner.RunAsync(MiniXsService.Exe, MiniXsService.PlayArguments(MiniXsGameExe, state.SeriesS), MiniXsService.Dir,
-                line => Log(line), CancellationToken.None);
+                line => Log(line), CancellationToken.None, environment: env);
         }
         catch (Exception ex)
         {
@@ -146,6 +157,7 @@ public partial class MainWindow
     private async Task MiniXsInstallAsync(bool stable, string? pickedTag)
     {
         _mxBusy = true;
+        _mxCheckNote = null;
         await RefreshMiniXsPageAsync();
         try
         {
@@ -225,14 +237,19 @@ public partial class MainWindow
         UpdatePageRunnerUi();
         try
         {
+            bool stable = state.Channel == "stable";
             var update = MiniXsService.FindUpdate(await MiniXsService.GetReleasesAsync(), state.Tag, state.Channel);
-            MiniXsStatusText.Text = update == null
-                ? $"Up to date ({state.Tag})."
-                : $"New update available: {state.Tag} -> {update.Tag}. Use Install to update.";
+            _mxCheckNote = update == null
+                ? (stable
+                    ? $"Up to date: {state.Tag} is the newest stable release."
+                    : $"Up to date: {state.Tag} is the newest release, pre-releases included.")
+                : $"New {(stable ? "stable" : "")} release: {state.Tag} -> {update.Tag}. Use Install to update.".Replace("  ", " ");
+            MiniXsStatusText.Text = _mxCheckNote;
         }
         catch (Exception ex)
         {
-            MiniXsStatusText.Text = "Could not check for updates: " + ex.Message;
+            _mxCheckNote = "Could not check for updates: " + ex.Message;
+            MiniXsStatusText.Text = _mxCheckNote;
         }
         finally
         {
@@ -242,6 +259,47 @@ public partial class MainWindow
     }
 
     private void MiniXsRuntime_Click(object sender, RoutedEventArgs e) => ShowMiniXsRuntimeDialog();
+
+    /// <summary>Folders: Move folder. The minixs folder (MiniXS.exe, its runtimes and logs) moves into the folder picked.</summary>
+    private void MoveMiniXsFolder()
+    {
+        if (_mxBusy || _mxRunning)
+        {
+            LocBox.Show("Wait until MiniXS has finished.", "Folders", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        var current = string.IsNullOrWhiteSpace(MiniXsService.BaseFolder)
+            ? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)
+            : MiniXsService.BaseFolder;
+        var picked = PickFolder("Choose the folder for MiniXS (a minixs folder is created inside it)", current);
+        if (picked == null) return;
+        var target = Path.Combine(picked, "minixs");
+        if (string.Equals(Path.GetFullPath(target).TrimEnd('\'), Path.GetFullPath(MiniXsService.Dir).TrimEnd('\'), StringComparison.OrdinalIgnoreCase)) return;
+        try
+        {
+            if (Directory.Exists(target) && Directory.EnumerateFileSystemEntries(target).Any())
+            {
+                LocBox.Show("The minixs folder in that location is not empty. Pick another folder.", "Folders", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            if (Directory.Exists(MiniXsService.Dir))
+            {
+                Directory.CreateDirectory(picked);
+                if (Directory.Exists(target)) Directory.Delete(target);
+                Directory.Move(MiniXsService.Dir, target);
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+        {
+            LocBox.Show("Could not move the MiniXS folder: " + ex.Message, "Folders", MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
+        }
+        MiniXsService.BaseFolder = picked;
+        _config.MiniXsFolder = picked;
+        try { _configService.Save(_config); } catch { }
+        RefreshFoldersPage();
+        SyncPageRunnerStates();
+    }
 
     /// <summary>Downloads the given runtime components straight into the MiniXS folder, with Vodka's runtime script.</summary>
     private async Task DownloadMiniXsRuntimeAsync(string[] keys, Action<string> show)

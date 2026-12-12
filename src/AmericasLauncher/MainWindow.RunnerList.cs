@@ -201,7 +201,7 @@ public partial class MainWindow
 
     private readonly RunnerProfile _miniXsItem = new()
     {
-        Id = "minixs", Name = "MiniXS", Author = "  by Androtim",
+        Id = "minixs", Name = "MiniXS", Author = "  by Androtim", IsNew = true,
         Notes = "Runs MiniXS.exe from %LocalAppData%\\minixs. Install downloads a MiniXS release; Play starts the Game Executable from Settings in Series S or Series X mode. Runtime downloads the files it needs."
     };
 

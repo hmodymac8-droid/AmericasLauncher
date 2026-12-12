@@ -32,7 +32,12 @@ public static class MiniXsService
 
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromMinutes(10) };
 
-    public static string Dir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "minixs");
+    /// <summary>The folder MiniXS is kept in (a minixs folder inside it). Empty = %LocalAppData%. Set from Settings and Folders' Move folder.</summary>
+    public static string BaseFolder { get; set; } = "";
+
+    public static string Dir => Path.Combine(
+        string.IsNullOrWhiteSpace(BaseFolder) ? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) : BaseFolder,
+        "minixs");
     public static string Exe => Path.Combine(Dir, "MiniXS.exe");
     private static string StatePath => Path.Combine(Dir, "minixs.json");
 
