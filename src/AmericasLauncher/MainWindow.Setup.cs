@@ -173,7 +173,7 @@ public partial class MainWindow
         {
             LaunchBanner.SetResourceReference(BackgroundProperty, "Surface.Card");
             CnfBanner.SetResourceReference(BackgroundProperty, "Surface.Card");
-            foreach (var b in new Border[] { NvidiaBanner, FoxHoundBanner, ReVIctoryBanner }) b.SetResourceReference(BackgroundProperty, "Surface.Card");
+            foreach (var b in new Border[] { NvidiaBanner, FoxHoundBanner, JaxeBanner, ReVIctoryBanner }) b.SetResourceReference(BackgroundProperty, "Surface.Card");
             return;
         }
         LaunchBanner.Background = LaunchBannerArt;
@@ -182,7 +182,7 @@ public partial class MainWindow
         // Launch and CNF are narrower (their list sits beside them), so there it moves right to clear the text.
         PinBannerArt(LaunchBanner, LaunchBannerArt, art, 1400, 0.5, -40, 160);
         PinBannerArt(CnfBanner, CnfBannerArt, art, 1400, 0.5, -40, 160);
-        foreach (var (banner, brush) in new[] { (NvidiaBanner, NvidiaBannerArt), (FoxHoundBanner, FoxHoundBannerArt), (ReVIctoryBanner, ReVIctoryBannerArt) })
+        foreach (var (banner, brush) in new[] { (NvidiaBanner, NvidiaBannerArt), (FoxHoundBanner, FoxHoundBannerArt), (JaxeBanner, JaxeBannerArt), (ReVIctoryBanner, ReVIctoryBannerArt) })
         {
             banner.Background = brush;
             PinBannerArt(banner, brush, art, 1400, 0.5, -40);

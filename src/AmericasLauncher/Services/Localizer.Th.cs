@@ -1276,5 +1276,32 @@ UI design by ||| ออกแบบ UI โดย
 Open its page: settings, updates and the log. ||| เปิดหน้าของมัน: การตั้งค่า การอัปเดต และบันทึก
 Game Settings ||| ตั้งค่าเกม
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| เวอร์ชันคอนโซลที่คุณเลือกที่นี่จะถูกบันทึก และการเปิดครั้งต่อไปจะเปิดคอนโซลที่เลือกโดยตรง คุณเปลี่ยนตัวเลือกนี้ทีหลังได้จากการตั้งค่ามุมขวาบนของ Quick Play
+# Jaxe
+  by MrEikka |||   โดย MrEikka
+by MrEikka ||| โดย MrEikka
+AMD Radeon RX 6000 and newer ||| AMD Radeon RX 6000 ขึ้นไป
+Choose a Jaxe release to download: ||| เลือกเวอร์ชัน Jaxe ที่ต้องการดาวน์โหลด:
+Choose the folder for Jaxe ||| เลือกโฟลเดอร์สำหรับ Jaxe
+Choose the new folder for Jaxe ||| เลือกโฟลเดอร์ใหม่สำหรับ Jaxe
+Close Jaxe first, then move its folder. ||| ปิด Jaxe ก่อน แล้วจึงย้ายโฟลเดอร์
+Could not start Jaxe: {0} ||| เปิด Jaxe ไม่สำเร็จ: {0}
+Downloading Jaxe... ||| กำลังดาวน์โหลด Jaxe...
+Downloads the newest stable Jaxe release. Your settings, saves, shader cache and logs are kept. ||| ดาวน์โหลด Jaxe เวอร์ชันเสถียรล่าสุด การตั้งค่า เซฟ แคชเชเดอร์ และล็อกของคุณจะถูกเก็บไว้
+First start: choose your game folder and graphics card profile in Jaxe's window, then press Play there. After that, Play here uses those settings. ||| เริ่มครั้งแรก: เลือกโฟลเดอร์เกมและโปรไฟล์การ์ดจอในหน้าต่างของ Jaxe แล้วกดเล่นที่นั่น หลังจากนั้นปุ่มเล่นที่นี่จะใช้การตั้งค่านั้น
+For AMD Radeon cards (RX 6000 and newer). Install downloads the Jaxe zip and unpacks it; your settings, saves, shader cache and logs are kept when you update. ||| สำหรับการ์ด AMD Radeon (RX 6000 ขึ้นไป) ติดตั้งจะดาวน์โหลดไฟล์ ZIP ของ Jaxe แล้วแตกไฟล์ เมื่ออัปเดต การตั้งค่า เซฟ แคชเชเดอร์ และล็อกของคุณจะถูกเก็บไว้
+Install last downloads the newest stable Jaxe. Install old lets you pick any release. ||| ติดตั้งเวอร์ชันล่าสุดจะดาวน์โหลด Jaxe เวอร์ชันเสถียรใหม่ที่สุด ติดตั้งเวอร์ชันเก่าให้คุณเลือกเวอร์ชันใดก็ได้
+Jaxe Settings ||| ตั้งค่า Jaxe
+Jaxe is already running. ||| Jaxe กำลังทำงานอยู่แล้ว
+Jaxe or its launcher window is still open. Close them, then install again. ||| Jaxe หรือหน้าต่างตัวเปิดของมันยังเปิดอยู่ ปิดก่อน แล้วติดตั้งอีกครั้ง
+No releases with a jaxe zip were found. ||| ไม่พบเวอร์ชันที่มีไฟล์ ZIP ของ Jaxe
+Opening Jaxe's window... ||| กำลังเปิดหน้าต่าง Jaxe...
+Opens Jaxe's own window: every setting, the graphics card profile, shader compiling and its tools. ||| เปิดหน้าต่างของ Jaxe เอง: การตั้งค่าทั้งหมด โปรไฟล์การ์ดจอ การคอมไพล์เชเดอร์ และเครื่องมือต่าง ๆ
+Pick any Jaxe release. ||| เลือก Jaxe ได้ทุกเวอร์ชัน
+Starting the game with your Jaxe settings. Its log is in the logs folder of Jaxe. ||| กำลังเริ่มเกมด้วยการตั้งค่า Jaxe ของคุณ ล็อกอยู่ในโฟลเดอร์ logs ของ Jaxe
+Starts the game with the settings saved in Jaxe's own window. ||| เริ่มเกมด้วยการตั้งค่าที่บันทึกไว้ในหน้าต่างของ Jaxe
+Tip: the first time, open Jaxe Settings, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Play here starts the game with those settings. ||| เคล็ดลับ: ครั้งแรก ให้เปิดตั้งค่า Jaxe เลือกโฟลเดอร์เกมและโปรไฟล์การ์ดจอของคุณ แล้วกดเล่นที่นั่น ระบบจะคอมไพล์เชเดอร์ครั้งเดียว หลังจากนั้นปุ่มเล่นที่นี่จะเริ่มเกมด้วยการตั้งค่านั้น
+the download is incomplete ({n0} of {n1} bytes). ||| ดาวน์โหลดไม่ครบ ({n0} จาก {n1} ไบต์)
+the latest release has no jaxe zip. Use the Releases page. ||| เวอร์ชันล่าสุดไม่มีไฟล์ ZIP ของ Jaxe ใช้หน้าเผยแพร่เวอร์ชันแทน
+the zip has no jaxe launcher. ||| ไฟล์ ZIP ไม่มีตัวเปิดของ Jaxe
 """;
 }

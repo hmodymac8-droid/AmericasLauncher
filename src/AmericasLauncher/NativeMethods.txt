@@ -13,3 +13,6 @@ GetWindowRect
 MonitorFromWindow
 GetMonitorInfoW
 SetWindowPos
+SetForegroundWindow
+ShowWindow
+IsIconic

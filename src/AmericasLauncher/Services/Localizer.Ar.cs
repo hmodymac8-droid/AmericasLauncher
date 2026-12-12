@@ -1524,5 +1524,32 @@ Install Stable ||| تثبيت الإصدار المستقر
 Install Experimental ||| تثبيت الإصدار التجريبي
 The commit of the latest GitHub release (recommended). ||| الالتزام الخاص بأحدث إصدار على GitHub (موصى به).
 The latest commit of the development branch. May be unstable. ||| أحدث التزام في فرع التطوير. قد يكون غير مستقر.
+# Jaxe
+  by MrEikka |||   بواسطة MrEikka
+by MrEikka ||| بواسطة MrEikka
+AMD Radeon RX 6000 and newer ||| AMD Radeon RX 6000 وأحدث
+Choose a Jaxe release to download: ||| اختر إصدار Jaxe الذي تريد تنزيله:
+Choose the folder for Jaxe ||| اختر مجلد Jaxe
+Choose the new folder for Jaxe ||| اختر المجلد الجديد لـ Jaxe
+Close Jaxe first, then move its folder. ||| أغلق Jaxe أولًا، ثم انقل مجلده.
+Could not start Jaxe: {0} ||| تعذّر تشغيل Jaxe: {0}
+Downloading Jaxe... ||| جارٍ تنزيل Jaxe...
+Downloads the newest stable Jaxe release. Your settings, saves, shader cache and logs are kept. ||| ينزّل أحدث إصدار مستقر من Jaxe. تبقى إعداداتك وحفظاتك وكاش الشيدرات والسجلات.
+First start: choose your game folder and graphics card profile in Jaxe's window, then press Play there. After that, Play here uses those settings. ||| التشغيل الأول: اختر مجلد اللعبة وملف تعريف كرت الشاشة في نافذة Jaxe، ثم اضغط «لعب» هناك. بعد ذلك يستخدم زر «لعب» هنا تلك الإعدادات.
+For AMD Radeon cards (RX 6000 and newer). Install downloads the Jaxe zip and unpacks it; your settings, saves, shader cache and logs are kept when you update. ||| لكروت AMD Radeon (RX 6000 وأحدث). التثبيت ينزّل ملف Jaxe المضغوط ويفك ضغطه؛ تبقى إعداداتك وحفظاتك وكاش الشيدرات والسجلات عند التحديث.
+Install last downloads the newest stable Jaxe. Install old lets you pick any release. ||| «تثبيت الأحدث» ينزّل أحدث إصدار مستقر من Jaxe. «تثبيت إصدار قديم» يتيح لك اختيار أي إصدار.
+Jaxe Settings ||| إعدادات Jaxe
+Jaxe is already running. ||| Jaxe يعمل بالفعل.
+Jaxe or its launcher window is still open. Close them, then install again. ||| Jaxe أو نافذة اللانشر الخاصة به ما زالت مفتوحة. أغلقها، ثم ثبّت من جديد.
+No releases with a jaxe zip were found. ||| لم يُعثر على إصدارات تحتوي على ملف Jaxe مضغوط.
+Opening Jaxe's window... ||| جارٍ فتح نافذة Jaxe...
+Opens Jaxe's own window: every setting, the graphics card profile, shader compiling and its tools. ||| يفتح نافذة Jaxe الخاصة: كل الإعدادات، وملف تعريف كرت الشاشة، وبناء الشيدرات، وأدواته.
+Pick any Jaxe release. ||| اختر أي إصدار من Jaxe.
+Starting the game with your Jaxe settings. Its log is in the logs folder of Jaxe. ||| جارٍ تشغيل اللعبة بإعدادات Jaxe الخاصة بك. سجلها في مجلد logs داخل Jaxe.
+Starts the game with the settings saved in Jaxe's own window. ||| يشغّل اللعبة بالإعدادات المحفوظة في نافذة Jaxe الخاصة.
+Tip: the first time, open Jaxe Settings, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Play here starts the game with those settings. ||| نصيحة: في المرة الأولى، افتح إعدادات Jaxe، واختر مجلد اللعبة وملف تعريف كرت الشاشة، واضغط «لعب» هناك: يبني الشيدرات مرة واحدة. بعد ذلك يشغّل زر «لعب» هنا اللعبة بتلك الإعدادات.
+the download is incomplete ({n0} of {n1} bytes). ||| التنزيل غير مكتمل ({n0} من {n1} بايت).
+the latest release has no jaxe zip. Use the Releases page. ||| أحدث إصدار لا يحتوي على ملف Jaxe مضغوط. استخدم صفحة الإصدارات.
+the zip has no jaxe launcher. ||| الملف المضغوط لا يحتوي على لانشر Jaxe.
 """;
 }

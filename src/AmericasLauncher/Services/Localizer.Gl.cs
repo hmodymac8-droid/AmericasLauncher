@@ -1281,5 +1281,32 @@ UI design by ||| Deseño da interface por
 Open its page: settings, updates and the log. ||| Abre a súa páxina: axustes, actualizacións e o rexistro.
 Game Settings ||| Axustes do xogo
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| A versión de consola que escollas aquí gardarase e os seguintes inicios abrirán directamente a consola seleccionada. Máis tarde podes cambiar esta opción na configuración de arriba á dereita de Quick Play.
+# Jaxe
+  by MrEikka |||   por MrEikka
+by MrEikka ||| por MrEikka
+AMD Radeon RX 6000 and newer ||| AMD Radeon RX 6000 e posteriores
+Choose a Jaxe release to download: ||| Elixe unha versión de Jaxe para descargar:
+Choose the folder for Jaxe ||| Elixe o cartafol de Jaxe
+Choose the new folder for Jaxe ||| Elixe o novo cartafol de Jaxe
+Close Jaxe first, then move its folder. ||| Pecha Jaxe primeiro e despois move o seu cartafol.
+Could not start Jaxe: {0} ||| Non se puido iniciar Jaxe: {0}
+Downloading Jaxe... ||| Descargando Jaxe...
+Downloads the newest stable Jaxe release. Your settings, saves, shader cache and logs are kept. ||| Descarga a última versión estable de Jaxe. Consérvanse a configuración, as partidas, a caché de shaders e os rexistros.
+First start: choose your game folder and graphics card profile in Jaxe's window, then press Play there. After that, Play here uses those settings. ||| Primeiro inicio: elixe o cartafol do xogo e o perfil da tarxeta gráfica na xanela de Jaxe e preme Xogar alí. Despois, Xogar aquí usa esa configuración.
+For AMD Radeon cards (RX 6000 and newer). Install downloads the Jaxe zip and unpacks it; your settings, saves, shader cache and logs are kept when you update. ||| Para tarxetas AMD Radeon (RX 6000 e posteriores). Instalar descarga o zip de Jaxe e descomprímeo; ao actualizar consérvanse a configuración, as partidas, a caché de shaders e os rexistros.
+Install last downloads the newest stable Jaxe. Install old lets you pick any release. ||| Instalar a última descarga a versión estable máis recente de Jaxe. Instalar unha antiga permíteche elixir calquera versión.
+Jaxe Settings ||| Configuración de Jaxe
+Jaxe is already running. ||| Jaxe xa se está executando.
+Jaxe or its launcher window is still open. Close them, then install again. ||| Jaxe ou a súa xanela de lanzador aínda están abertos. Péchaos e volve instalar.
+No releases with a jaxe zip were found. ||| Non se atopou ningunha versión co zip de jaxe.
+Opening Jaxe's window... ||| Abrindo a xanela de Jaxe...
+Opens Jaxe's own window: every setting, the graphics card profile, shader compiling and its tools. ||| Abre a xanela propia de Jaxe: todas as opcións, o perfil da tarxeta gráfica, a compilación de shaders e as súas ferramentas.
+Pick any Jaxe release. ||| Elixe calquera versión de Jaxe.
+Starting the game with your Jaxe settings. Its log is in the logs folder of Jaxe. ||| Iniciando o xogo coa túa configuración de Jaxe. O rexistro está no cartafol logs de Jaxe.
+Starts the game with the settings saved in Jaxe's own window. ||| Inicia o xogo coa configuración gardada na xanela propia de Jaxe.
+Tip: the first time, open Jaxe Settings, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Play here starts the game with those settings. ||| Consello: a primeira vez, abre Configuración de Jaxe, elixe o cartafol do xogo e o perfil da túa tarxeta gráfica e preme Xogar alí: compila os shaders unha soa vez. Despois, Xogar aquí inicia o xogo con esa configuración.
+the download is incomplete ({n0} of {n1} bytes). ||| a descarga está incompleta ({n0} de {n1} bytes).
+the latest release has no jaxe zip. Use the Releases page. ||| a última versión non ten zip de jaxe. Usa a páxina de versións.
+the zip has no jaxe launcher. ||| o zip non contén o lanzador de jaxe.
 """;
 }

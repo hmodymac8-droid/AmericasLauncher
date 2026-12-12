@@ -1281,5 +1281,32 @@ UI design by ||| 介面設計：
 Open its page: settings, updates and the log. ||| 開啟它的頁面：設定、更新和記錄。
 Game Settings ||| 遊戲設定
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| 您在此選擇的主機版本會被儲存，之後啟動時將直接啟動所選主機。您可以稍後在 Quick Play 右上角的設定中變更此選項。
+# Jaxe
+  by MrEikka |||   作者：MrEikka
+by MrEikka ||| 作者：MrEikka
+AMD Radeon RX 6000 and newer ||| AMD Radeon RX 6000 及更新型號
+Choose a Jaxe release to download: ||| 選擇要下載的 Jaxe 版本：
+Choose the folder for Jaxe ||| 選擇 Jaxe 的資料夾
+Choose the new folder for Jaxe ||| 選擇 Jaxe 的新資料夾
+Close Jaxe first, then move its folder. ||| 請先關閉 Jaxe，再移動其資料夾。
+Could not start Jaxe: {0} ||| 無法啟動 Jaxe：{0}
+Downloading Jaxe... ||| 正在下載 Jaxe...
+Downloads the newest stable Jaxe release. Your settings, saves, shader cache and logs are kept. ||| 下載最新的 Jaxe 穩定版。你的設定、存檔、著色器快取和記錄會保留。
+First start: choose your game folder and graphics card profile in Jaxe's window, then press Play there. After that, Play here uses those settings. ||| 首次啟動：請在 Jaxe 的視窗中選擇遊戲資料夾和顯示卡設定檔，然後在那裡點擊開始遊戲。之後，這裡的開始遊戲會使用這些設定。
+For AMD Radeon cards (RX 6000 and newer). Install downloads the Jaxe zip and unpacks it; your settings, saves, shader cache and logs are kept when you update. ||| 適用於 AMD Radeon 顯示卡（RX 6000 及更新型號）。安裝會下載 Jaxe 壓縮檔並解壓縮；更新時會保留你的設定、存檔、著色器快取和記錄。
+Install last downloads the newest stable Jaxe. Install old lets you pick any release. ||| 安裝最新版會下載最新的 Jaxe 穩定版。安裝舊版可讓你選擇任意版本。
+Jaxe Settings ||| Jaxe 設定
+Jaxe is already running. ||| Jaxe 已在執行。
+Jaxe or its launcher window is still open. Close them, then install again. ||| Jaxe 或其啟動器視窗仍開啟中。請關閉後再重新安裝。
+No releases with a jaxe zip were found. ||| 未找到包含 jaxe zip 的版本。
+Opening Jaxe's window... ||| 正在開啟 Jaxe 視窗...
+Opens Jaxe's own window: every setting, the graphics card profile, shader compiling and its tools. ||| 開啟 Jaxe 自己的視窗：全部設定、顯示卡設定檔、著色器編譯及其工具。
+Pick any Jaxe release. ||| 選擇任意 Jaxe 版本。
+Starting the game with your Jaxe settings. Its log is in the logs folder of Jaxe. ||| 正在使用你的 Jaxe 設定啟動遊戲。記錄位於 Jaxe 的 logs 資料夾。
+Starts the game with the settings saved in Jaxe's own window. ||| 使用 Jaxe 自己視窗中儲存的設定啟動遊戲。
+Tip: the first time, open Jaxe Settings, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Play here starts the game with those settings. ||| 提示：首次使用時，請開啟 Jaxe 設定，選擇遊戲資料夾和你的顯示卡設定檔，並在那裡點擊開始遊戲：著色器只會編譯一次。之後，這裡的開始遊戲會使用這些設定啟動遊戲。
+the download is incomplete ({n0} of {n1} bytes). ||| 下載不完整（{n0} / {n1} 位元組）。
+the latest release has no jaxe zip. Use the Releases page. ||| 最新版本沒有 jaxe zip。請使用釋出頁面。
+the zip has no jaxe launcher. ||| 壓縮檔中沒有 jaxe 啟動器。
 """;
 }

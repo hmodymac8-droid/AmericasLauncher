@@ -492,6 +492,15 @@
                                                FontSize="{StaticResource Type.Caption}" VerticalAlignment="Center"/>
                                 </Grid>
                             </RadioButton>
+                            <RadioButton x:Name="JaxeNavButton" GroupName="Nav"
+                                         Style="{StaticResource NavSubRadioStyle}"
+                                         Checked="Nav_Checked">
+                                <Grid>
+                                    <TextBlock Text="Jaxe" VerticalAlignment="Center"/>
+                                    <TextBlock Text="JX" Tag="Monogram" Visibility="Collapsed" Width="36" TextAlignment="Center"
+                                               FontSize="{StaticResource Type.Caption}" VerticalAlignment="Center"/>
+                                </Grid>
+                            </RadioButton>
                             <RadioButton x:Name="ReVIctoryNavButton" GroupName="Nav"
                                          Style="{StaticResource NavSubRadioStyle}"
                                          Checked="Nav_Checked">
@@ -2568,6 +2577,87 @@
                         </StackPanel>
                     </ScrollViewer>
                     <!-- Play bar: pinned at the bottom, Launch always in the same place -->
+                </Grid>
+
+                <!-- VIEW: JAXE (a sub-page of Launch; a standalone program for AMD Radeon cards with its own launcher window) -->
+                <Grid x:Name="JaxeView" Visibility="Collapsed">
+                    <ScrollViewer Style="{StaticResource PageScroller}" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="0,0,0,4">
+                            <Border x:Name="JaxeBanner" CornerRadius="16" MinHeight="300">
+                                <Border.Background>
+                                    <ImageBrush x:Name="JaxeBannerArt" Stretch="UniformToFill"/>
+                                </Border.Background>
+                                <Border CornerRadius="16" Background="{DynamicResource Surface.BannerContent}">
+                                    <Grid Margin="32,20,20,24">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" MinHeight="36"/>
+                                            <RowDefinition Height="*" MinHeight="24"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <Border Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                Background="{DynamicResource Surface.Glass}" CornerRadius="8" Padding="12,6">
+                                            <StackPanel Orientation="Horizontal">
+                                                <Ellipse x:Name="JaxePillDot" Width="7" Height="7" Margin="0,1,8,0" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="JaxePill" Text="" FontSize="{StaticResource Type.Small}" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource Text.Heading}"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <StackPanel Grid.Row="2" HorizontalAlignment="Left" MaxWidth="680">
+                                            <TextBlock FontFamily="{DynamicResource Font.Display}" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis">
+                                                <Run Text="Jaxe" FontSize="{StaticResource Type.Display}" FontWeight="Bold"/>
+                                                <Run Text="  by MrEikka" FontSize="{StaticResource Type.Small}" FontWeight="Normal" Foreground="{DynamicResource Text.Secondary}"/>
+                                            </TextBlock>
+                                            <DockPanel Margin="0,6,0,0" HorizontalAlignment="Left" LastChildFill="False">
+                                                <Ellipse x:Name="JaxeLineDot" DockPanel.Dock="Left" Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center"
+                                                         Stroke="{DynamicResource Border.InputHover}" StrokeThickness="1"/>
+                                                <Button DockPanel.Dock="Right" Style="{StaticResource LinkAction}" Height="24" Padding="8,0" Margin="6,0,0,0"
+                                                        FontSize="{StaticResource Type.Small}" VerticalAlignment="Center" Content="Releases page" Click="JaxeReleases_Click"/>
+                                                <TextBlock x:Name="JaxeStatusText" Text="" MaxWidth="520" FontSize="{StaticResource Type.Body}" VerticalAlignment="Center"
+                                                           Foreground="{DynamicResource Text.BodyMuted}" TextWrapping="Wrap"/>
+                                            </DockPanel>
+                                            <TextBlock MaxWidth="470" MaxHeight="36" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left" Margin="0,4,0,0"
+                                                       ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" FontSize="{StaticResource Type.Small}"
+                                                       Foreground="{DynamicResource Text.BodyMuted}" TextWrapping="Wrap" LineHeight="18"
+                                                       Text="For AMD Radeon cards (RX 6000 and newer). Install downloads the Jaxe zip and unpacks it; your settings, saves, shader cache and logs are kept when you update."/>
+                                            <WrapPanel Margin="0,22,0,0">
+                                                <Button x:Name="JaxePlayButton" Style="{StaticResource SubPagePlayButton}" ContentTemplate="{StaticResource PlayIconContent}" Padding="24,10" Margin="0,0,10,8" Content="Play"
+                                                        ToolTip="Starts the game with the settings saved in Jaxe's own window." Click="JaxePlay_Click"/>
+                                            </WrapPanel>
+                                            <WrapPanel Margin="0,4,0,0">
+                                                <Border Style="{StaticResource ActionDock}" Margin="0,0,10,8">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Button x:Name="JaxeInstallButton" Style="{StaticResource DockButton}" Tag="&#xE896;" Content="Install ▾" ToolTip="Install last downloads the newest stable Jaxe. Install old lets you pick any release." Click="JaxeInstall_Click"/>
+                                                        <Popup x:Name="JaxeInstallMenu" PlacementTarget="{Binding ElementName=JaxeInstallButton}" Placement="Bottom"
+                                                               StaysOpen="False" AllowsTransparency="True">
+                                                            <Border Style="{StaticResource MenuSurface}">
+                                                                <StackPanel MinWidth="170">
+                                                                    <Button Style="{StaticResource MenuItemButton}" Content="Install last"
+                                                                            ToolTip="Downloads the newest stable Jaxe release. Your settings, saves, shader cache and logs are kept." Click="JaxeInstallLast_Click"/>
+                                                                    <Button Style="{StaticResource MenuItemButton}" Content="Install old"
+                                                                            ToolTip="Pick any Jaxe release." Click="JaxeInstallOld_Click"/>
+                                                                </StackPanel>
+                                                            </Border>
+                                                        </Popup>
+                                                        <Button x:Name="JaxeCheckButton" Style="{StaticResource DockButton}" Tag="&#xE895;" Content="Check for updates" Click="JaxeCheck_Click"/>
+                                                        <Button x:Name="JaxeOpenButton" Style="{StaticResource DockButton}" Tag="&#xE713;" Content="Jaxe Settings"
+                                                                ToolTip="Opens Jaxe's own window: every setting, the graphics card profile, shader compiling and its tools." Click="JaxeOpen_Click"/>
+                                                    </StackPanel>
+                                                </Border>
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </Border>
+                            <Border Style="{StaticResource SubPageCard}" Padding="16,12" Margin="0,12,0,12">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Left" Text="&#xE946;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="14"
+                                               Foreground="{DynamicResource Text.Secondary}" Margin="0,2,10,0" VerticalAlignment="Top"/>
+                                    <TextBlock FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" LineHeight="17"
+                                               Text="Tip: the first time, open Jaxe Settings, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Play here starts the game with those settings."/>
+                                </DockPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
                 </Grid>
 
                 <!-- VIEW: SAVE (Darner & Victory Based Runners in one page) -->

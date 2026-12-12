@@ -1275,5 +1275,32 @@ UI design by ||| Arayüz tasarımı:
 Open its page: settings, updates and the log. ||| Kendi sayfasını açar: ayarlar, güncellemeler ve günlük.
 Game Settings ||| Oyun ayarları
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| Burada seçtiğiniz konsol sürümü kaydedilecek ve sonraki başlatmalar seçilen konsolu doğrudan açacak. Bu seçeneği daha sonra Quick Play'in sağ üstündeki ayarlardan değiştirebilirsiniz.
+# Jaxe
+  by MrEikka |||   MrEikka tarafından
+by MrEikka ||| MrEikka tarafından
+AMD Radeon RX 6000 and newer ||| AMD Radeon RX 6000 ve üstü
+Choose a Jaxe release to download: ||| İndirmek için bir Jaxe sürümü seçin:
+Choose the folder for Jaxe ||| Jaxe için klasörü seçin
+Choose the new folder for Jaxe ||| Jaxe için yeni klasörü seçin
+Close Jaxe first, then move its folder. ||| Önce Jaxe'i kapatın, sonra klasörünü taşıyın.
+Could not start Jaxe: {0} ||| Jaxe başlatılamadı: {0}
+Downloading Jaxe... ||| Jaxe indiriliyor...
+Downloads the newest stable Jaxe release. Your settings, saves, shader cache and logs are kept. ||| En yeni kararlı Jaxe sürümünü indirir. Ayarlarınız, kayıtlarınız, shader önbelleği ve günlükler korunur.
+First start: choose your game folder and graphics card profile in Jaxe's window, then press Play there. After that, Play here uses those settings. ||| İlk başlatma: Jaxe penceresinde oyun klasörünü ve ekran kartı profilini seçip orada Oyna'ya basın. Bundan sonra buradaki Oyna bu ayarları kullanır.
+For AMD Radeon cards (RX 6000 and newer). Install downloads the Jaxe zip and unpacks it; your settings, saves, shader cache and logs are kept when you update. ||| AMD Radeon kartlar için (RX 6000 ve üstü). Kur, Jaxe zip'ini indirip açar; güncellemede ayarlarınız, kayıtlarınız, shader önbelleği ve günlükler korunur.
+Install last downloads the newest stable Jaxe. Install old lets you pick any release. ||| Son sürümü kur, en yeni kararlı Jaxe'i indirir. Eski sürümü kur, istediğiniz sürümü seçmenizi sağlar.
+Jaxe Settings ||| Jaxe Ayarları
+Jaxe is already running. ||| Jaxe zaten çalışıyor.
+Jaxe or its launcher window is still open. Close them, then install again. ||| Jaxe ya da başlatıcı penceresi hâlâ açık. Kapatın, sonra yeniden kurun.
+No releases with a jaxe zip were found. ||| jaxe zip'i içeren hiçbir sürüm bulunamadı.
+Opening Jaxe's window... ||| Jaxe penceresi açılıyor...
+Opens Jaxe's own window: every setting, the graphics card profile, shader compiling and its tools. ||| Jaxe'in kendi penceresini açar: tüm ayarlar, ekran kartı profili, shader derleme ve araçları.
+Pick any Jaxe release. ||| Herhangi bir Jaxe sürümünü seçin.
+Starting the game with your Jaxe settings. Its log is in the logs folder of Jaxe. ||| Oyun Jaxe ayarlarınızla başlatılıyor. Günlüğü Jaxe'in logs klasöründe.
+Starts the game with the settings saved in Jaxe's own window. ||| Oyunu Jaxe'in kendi penceresinde kaydedilen ayarlarla başlatır.
+Tip: the first time, open Jaxe Settings, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Play here starts the game with those settings. ||| İpucu: ilk seferde Jaxe Ayarları'nı açın, oyun klasörünü ve ekran kartınızın profilini seçip orada Oyna'ya basın: shader'lar bir kez derlenir. Bundan sonra buradaki Oyna oyunu bu ayarlarla başlatır.
+the download is incomplete ({n0} of {n1} bytes). ||| indirme eksik ({n0} / {n1} bayt).
+the latest release has no jaxe zip. Use the Releases page. ||| en son sürümde jaxe zip'i yok. Sürümler sayfasını kullanın.
+the zip has no jaxe launcher. ||| zip'te jaxe başlatıcısı yok.
 """;
 }

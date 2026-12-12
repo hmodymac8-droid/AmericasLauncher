@@ -1279,5 +1279,32 @@ UI design by ||| طراحی رابط کاربری توسط
 Open its page: settings, updates and the log. ||| صفحهٔ آن را باز می‌کند: تنظیمات، به‌روزرسانی‌ها و گزارش.
 Game Settings ||| تنظیمات بازی
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| نسخه کنسولی که اینجا انتخاب می‌کنید ذخیره می‌شود و اجراهای بعدی مستقیماً همان کنسول را راه‌اندازی می‌کنند. بعداً می‌توانید این گزینه را از تنظیمات بالا سمت راست Quick Play تغییر دهید.
+# Jaxe
+  by MrEikka |||   ساختهٔ MrEikka
+by MrEikka ||| ساختهٔ MrEikka
+AMD Radeon RX 6000 and newer ||| AMD Radeon RX 6000 و جدیدتر
+Choose a Jaxe release to download: ||| نسخه‌ای از Jaxe را برای دریافت انتخاب کنید:
+Choose the folder for Jaxe ||| پوشهٔ Jaxe را انتخاب کنید
+Choose the new folder for Jaxe ||| پوشهٔ جدید Jaxe را انتخاب کنید
+Close Jaxe first, then move its folder. ||| اول Jaxe را ببندید، بعد پوشه‌اش را جابه‌جا کنید.
+Could not start Jaxe: {0} ||| اجرای Jaxe ممکن نشد: {0}
+Downloading Jaxe... ||| در حال دریافت Jaxe...
+Downloads the newest stable Jaxe release. Your settings, saves, shader cache and logs are kept. ||| جدیدترین نسخهٔ پایدار Jaxe را دریافت می‌کند. تنظیمات، ذخیره‌ها، کش شیدرها و لاگ‌ها حفظ می‌شوند.
+First start: choose your game folder and graphics card profile in Jaxe's window, then press Play there. After that, Play here uses those settings. ||| اجرای اول: در پنجرهٔ Jaxe پوشهٔ بازی و پروفایل کارت گرافیک را انتخاب کنید و همان‌جا «بازی» را بزنید. بعد از آن، «بازی» در اینجا از همان تنظیمات استفاده می‌کند.
+For AMD Radeon cards (RX 6000 and newer). Install downloads the Jaxe zip and unpacks it; your settings, saves, shader cache and logs are kept when you update. ||| برای کارت‌های AMD Radeon (RX 6000 و جدیدتر). نصب، فایل zip مربوط به Jaxe را دریافت و باز می‌کند؛ هنگام به‌روزرسانی تنظیمات، ذخیره‌ها، کش شیدرها و لاگ‌ها حفظ می‌شوند.
+Install last downloads the newest stable Jaxe. Install old lets you pick any release. ||| «نصب آخرین نسخه» جدیدترین نسخهٔ پایدار Jaxe را دریافت می‌کند. «نصب نسخهٔ قدیمی» اجازه می‌دهد هر نسخه‌ای را انتخاب کنید.
+Jaxe Settings ||| تنظیمات Jaxe
+Jaxe is already running. ||| Jaxe از قبل در حال اجراست.
+Jaxe or its launcher window is still open. Close them, then install again. ||| Jaxe یا پنجرهٔ لانچرش هنوز باز است. آن‌ها را ببندید و دوباره نصب کنید.
+No releases with a jaxe zip were found. ||| نسخه‌ای حاوی فایل zip مربوط به Jaxe پیدا نشد.
+Opening Jaxe's window... ||| در حال بازکردن پنجرهٔ Jaxe...
+Opens Jaxe's own window: every setting, the graphics card profile, shader compiling and its tools. ||| پنجرهٔ خود Jaxe را باز می‌کند: همهٔ تنظیمات، پروفایل کارت گرافیک، کامپایل شیدرها و ابزارهایش.
+Pick any Jaxe release. ||| هر نسخه‌ای از Jaxe را انتخاب کنید.
+Starting the game with your Jaxe settings. Its log is in the logs folder of Jaxe. ||| بازی با تنظیمات Jaxe شما اجرا می‌شود. لاگ آن در پوشهٔ logs داخل Jaxe است.
+Starts the game with the settings saved in Jaxe's own window. ||| بازی را با تنظیمات ذخیره‌شده در پنجرهٔ خود Jaxe اجرا می‌کند.
+Tip: the first time, open Jaxe Settings, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Play here starts the game with those settings. ||| نکته: بار اول، تنظیمات Jaxe را باز کنید، پوشهٔ بازی و پروفایل کارت گرافیک خود را انتخاب کنید و همان‌جا «بازی» را بزنید: شیدرها یک بار کامپایل می‌شوند. بعد از آن، «بازی» در اینجا بازی را با همان تنظیمات اجرا می‌کند.
+the download is incomplete ({n0} of {n1} bytes). ||| دریافت ناقص است ({n0} از {n1} بایت).
+the latest release has no jaxe zip. Use the Releases page. ||| آخرین نسخه فایل zip مربوط به Jaxe ندارد. از صفحهٔ نسخه‌ها استفاده کنید.
+the zip has no jaxe launcher. ||| فایل zip لانچر Jaxe را ندارد.
 """;
 }

@@ -71,7 +71,7 @@ for filename, fields in (("CnfSettings.cs", (1, 2)), ("NvOtherSettings.cs", (0, 
 # Proper names and language names are intentionally displayed in their original form.
 unchanged = {
     "%LocalAppData%\\darner\\cache", "AMERICAS LAUNCHER", "Americas Launcher", "CNF", "DLSS", "Darner",
-    "Català", "Galego", "English", "Español", "FoxHound", "Français", "Italiano", "Polski", "Português (BR)", "ReVIctory",
+    "Català", "Galego", "English", "Español", "FoxHound", "Jaxe", "JX", "Français", "Italiano", "Polski", "Português (BR)", "ReVIctory",
     "Series S", "Series X", "Xbox Series X", "Deutsch", "Nederlands", "Linux", "Windows-AMD", "Windows-Nvidia", "Larp-CNF",
 }
 for filename in ("MainWindow.xaml", "KeybindsWindow.xaml"):

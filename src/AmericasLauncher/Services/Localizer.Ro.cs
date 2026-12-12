@@ -1525,5 +1525,32 @@ Install Stable ||| Instalează Stable
 Install Experimental ||| Instalează Experimental
 The commit of the latest GitHub release (recommended). ||| Commit-ul ultimei versiuni de pe GitHub (recomandat).
 The latest commit of the development branch. May be unstable. ||| Ultimul commit al ramurii de dezvoltare. Poate fi instabil.
+# Jaxe
+  by MrEikka |||   de MrEikka
+by MrEikka ||| de MrEikka
+AMD Radeon RX 6000 and newer ||| AMD Radeon RX 6000 și mai noi
+Choose a Jaxe release to download: ||| Alegeți o versiune Jaxe de descărcat:
+Choose the folder for Jaxe ||| Alegeți folderul pentru Jaxe
+Choose the new folder for Jaxe ||| Alegeți folderul nou pentru Jaxe
+Close Jaxe first, then move its folder. ||| Închideți mai întâi Jaxe, apoi mutați folderul.
+Could not start Jaxe: {0} ||| Nu s-a putut porni Jaxe: {0}
+Downloading Jaxe... ||| Se descarcă Jaxe...
+Downloads the newest stable Jaxe release. Your settings, saves, shader cache and logs are kept. ||| Descarcă cea mai nouă versiune stabilă Jaxe. Setările, salvările, cache-ul de shadere și jurnalele se păstrează.
+First start: choose your game folder and graphics card profile in Jaxe's window, then press Play there. After that, Play here uses those settings. ||| Prima pornire: alegeți folderul jocului și profilul plăcii video în fereastra Jaxe, apoi apăsați Joacă acolo. După aceea, Joacă de aici folosește acele setări.
+For AMD Radeon cards (RX 6000 and newer). Install downloads the Jaxe zip and unpacks it; your settings, saves, shader cache and logs are kept when you update. ||| Pentru plăci AMD Radeon (RX 6000 și mai noi). Instalarea descarcă arhiva zip Jaxe și o dezarhivează; la actualizare se păstrează setările, salvările, cache-ul de shadere și jurnalele.
+Install last downloads the newest stable Jaxe. Install old lets you pick any release. ||| Instalează ultima versiune descarcă cea mai nouă versiune stabilă Jaxe. Instalează o versiune veche vă lasă să alegeți orice versiune.
+Jaxe Settings ||| Setări Jaxe
+Jaxe is already running. ||| Jaxe rulează deja.
+Jaxe or its launcher window is still open. Close them, then install again. ||| Jaxe sau fereastra lui de lansare este încă deschisă. Închideți-le, apoi instalați din nou.
+No releases with a jaxe zip were found. ||| Nu s-au găsit versiuni cu arhiva zip Jaxe.
+Opening Jaxe's window... ||| Se deschide fereastra Jaxe...
+Opens Jaxe's own window: every setting, the graphics card profile, shader compiling and its tools. ||| Deschide fereastra proprie a Jaxe: toate setările, profilul plăcii video, compilarea shaderelor și instrumentele sale.
+Pick any Jaxe release. ||| Alegeți orice versiune Jaxe.
+Starting the game with your Jaxe settings. Its log is in the logs folder of Jaxe. ||| Jocul pornește cu setările Jaxe. Jurnalul este în folderul logs al Jaxe.
+Starts the game with the settings saved in Jaxe's own window. ||| Pornește jocul cu setările salvate în fereastra proprie a Jaxe.
+Tip: the first time, open Jaxe Settings, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Play here starts the game with those settings. ||| Sfat: prima dată, deschideți Setări Jaxe, alegeți folderul jocului și profilul plăcii video și apăsați Joacă acolo: shaderele se compilează o singură dată. După aceea, Joacă de aici pornește jocul cu acele setări.
+the download is incomplete ({n0} of {n1} bytes). ||| descărcarea este incompletă ({n0} din {n1} octeți).
+the latest release has no jaxe zip. Use the Releases page. ||| cea mai nouă versiune nu are arhivă zip Jaxe. Folosiți pagina versiunilor.
+the zip has no jaxe launcher. ||| arhiva zip nu conține lansatorul Jaxe.
 """;
 }

@@ -61,6 +61,7 @@ public partial class MainWindow : Window
         CnfCommunityFolderOverride = _config.CnfCommunityFolder;
         CnfAmdFolderOverride = _config.CnfAmdFolder;
         FoxHoundFolderOverride = _config.FoxHoundFolder;
+        JaxeFolderOverride = _config.JaxeFolder;
         _profiles = ConfigService.LoadProfiles();
         foreach (var id in CustomIds)
         {
@@ -1399,7 +1400,7 @@ public partial class MainWindow : Window
     {
         UpdateTitleSection(sender as RadioButton);
         Dispatcher.BeginInvoke(PlacePageConsoles);   // Darner's and ReVIctory's console: back on its page, or on Launch
-        if (LaunchView == null || ReleaseNotesView == null || PortStatusView == null || SettingsView == null || NvidiaView == null || FoxHoundView == null || ReVIctoryView == null || CnfView == null || HomeView == null || SaveView == null || ModsView == null || FoldersView == null) return;
+        if (LaunchView == null || ReleaseNotesView == null || PortStatusView == null || SettingsView == null || NvidiaView == null || FoxHoundView == null || JaxeView == null || ReVIctoryView == null || CnfView == null || HomeView == null || SaveView == null || ModsView == null || FoldersView == null) return;
         FlushLaunchOptionsSave();   // an edit made just before leaving Settings is saved
         HomeView.Visibility = HomeNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (HomeNavButton.IsChecked == true) UpdateOneClickState();
@@ -1417,6 +1418,8 @@ public partial class MainWindow : Window
         if (NvidiaNavButton.IsChecked == true) { UpdateNvidiaState(); LoadNvidiaSettings(); }
         FoxHoundView.Visibility = FoxHoundNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (FoxHoundNavButton.IsChecked == true) { UpdateFoxHoundState(); LoadFoxSettings(); }
+        JaxeView.Visibility = JaxeNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        if (JaxeNavButton.IsChecked == true) UpdateJaxeState();
         ReVIctoryView.Visibility = ReVIctoryNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         CnfView.Visibility = CnfNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (CnfNavButton.IsChecked != true) SetVodkaOnCnf(false);   // leaving the page puts the Launch panel back
@@ -2284,7 +2287,7 @@ public partial class MainWindow : Window
     /// <summary>One line of the Runners card: the runner's name, its address and the page it opens.</summary>
     private sealed record RunnerLink(string Name, string Description, string Url);
 
-    /// <summary>Custom Runners first, then Darner, FoxHound, ReVIctory, CNF and VIctory - SandBar.</summary>
+    /// <summary>Custom Runners first, then Darner, FoxHound, Jaxe, ReVIctory, CNF and VIctory - SandBar.</summary>
     private List<RunnerLink> BuildRunnerLinks()
     {
         var links = new List<RunnerLink>();
@@ -2297,6 +2300,7 @@ public partial class MainWindow : Window
         {
             ("Darner", "https://git.gtahub.st/TrustNo1/Darner"),
             ("FoxHound", FoxHoundPage),
+            ("Jaxe", JaxePage),
             ("ReVIctory", "https://github.com/ReTerryDavis/ReVIctory"),
             ("CNF", CnfPage),
             ("VIctory - SandBar", "https://github.com/SandBar-developer/VIctory-SandBar"),

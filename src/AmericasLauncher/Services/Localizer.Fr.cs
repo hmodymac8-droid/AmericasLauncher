@@ -1285,5 +1285,32 @@ UI design by ||| Design de l'interface par
 Open its page: settings, updates and the log. ||| Ouvre sa page : paramètres, mises à jour et journal.
 Game Settings ||| Paramètres du jeu
 The console version you select here will be saved, and subsequent launches will start the selected console directly. You can change this option later from the settings in the top right of the Quick Play card. ||| La version de console sélectionnée ici sera enregistrée, et les lancements suivants démarreront directement cette console. Vous pourrez modifier cette option plus tard dans les paramètres en haut à droite de Quick Play.
+# Jaxe
+  by MrEikka |||   par MrEikka
+by MrEikka ||| par MrEikka
+AMD Radeon RX 6000 and newer ||| AMD Radeon RX 6000 et plus récentes
+Choose a Jaxe release to download: ||| Choisissez une version de Jaxe à télécharger :
+Choose the folder for Jaxe ||| Choisir le dossier de Jaxe
+Choose the new folder for Jaxe ||| Choisir le nouveau dossier de Jaxe
+Close Jaxe first, then move its folder. ||| Fermez d'abord Jaxe, puis déplacez son dossier.
+Could not start Jaxe: {0} ||| Impossible de lancer Jaxe : {0}
+Downloading Jaxe... ||| Téléchargement de Jaxe...
+Downloads the newest stable Jaxe release. Your settings, saves, shader cache and logs are kept. ||| Télécharge la dernière version stable de Jaxe. Vos réglages, sauvegardes, cache de shaders et journaux sont conservés.
+First start: choose your game folder and graphics card profile in Jaxe's window, then press Play there. After that, Play here uses those settings. ||| Premier lancement : choisissez le dossier du jeu et le profil de la carte graphique dans la fenêtre de Jaxe, puis appuyez sur Jouer là-bas. Ensuite, Jouer ici utilise ces réglages.
+For AMD Radeon cards (RX 6000 and newer). Install downloads the Jaxe zip and unpacks it; your settings, saves, shader cache and logs are kept when you update. ||| Pour les cartes AMD Radeon (RX 6000 et plus récentes). Installer télécharge le zip de Jaxe et le décompresse ; vos réglages, sauvegardes, cache de shaders et journaux sont conservés lors des mises à jour.
+Install last downloads the newest stable Jaxe. Install old lets you pick any release. ||| Installer la dernière télécharge la version stable la plus récente de Jaxe. Installer une ancienne vous laisse choisir n'importe quelle version.
+Jaxe Settings ||| Réglages de Jaxe
+Jaxe is already running. ||| Jaxe est déjà en cours d'exécution.
+Jaxe or its launcher window is still open. Close them, then install again. ||| Jaxe ou sa fenêtre de lanceur est encore ouvert. Fermez-les, puis réinstallez.
+No releases with a jaxe zip were found. ||| Aucune version avec le zip de jaxe n'a été trouvée.
+Opening Jaxe's window... ||| Ouverture de la fenêtre de Jaxe...
+Opens Jaxe's own window: every setting, the graphics card profile, shader compiling and its tools. ||| Ouvre la fenêtre de Jaxe : tous les réglages, le profil de la carte graphique, la compilation des shaders et ses outils.
+Pick any Jaxe release. ||| Choisissez n'importe quelle version de Jaxe.
+Starting the game with your Jaxe settings. Its log is in the logs folder of Jaxe. ||| Lancement du jeu avec vos réglages Jaxe. Son journal se trouve dans le dossier logs de Jaxe.
+Starts the game with the settings saved in Jaxe's own window. ||| Lance le jeu avec les réglages enregistrés dans la fenêtre de Jaxe.
+Tip: the first time, open Jaxe Settings, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Play here starts the game with those settings. ||| Astuce : la première fois, ouvrez Réglages de Jaxe, choisissez le dossier du jeu et le profil de votre carte graphique, puis appuyez sur Jouer là-bas : les shaders sont compilés une seule fois. Ensuite, Jouer ici lance le jeu avec ces réglages.
+the download is incomplete ({n0} of {n1} bytes). ||| le téléchargement est incomplet ({n0} sur {n1} octets).
+the latest release has no jaxe zip. Use the Releases page. ||| la dernière version n'a pas de zip jaxe. Utilisez la page des versions.
+the zip has no jaxe launcher. ||| le zip ne contient pas le lanceur de jaxe.
 """;
 }

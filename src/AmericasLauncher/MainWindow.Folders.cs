@@ -62,6 +62,20 @@ public partial class MainWindow
             },
             MoveFoxHoundFolder);
 
+        AddFolderSection("Jaxe", JaxeRoot, null,
+            () =>
+            {
+                var picked = PickFolder("Choose the folder for Jaxe", JaxeRoot);
+                if (picked == null) return;
+                JaxeFolderOverride = picked;
+                _config.JaxeFolder = picked;
+                _configService.Save(_config);
+                _jaxeNote = null;
+                UpdateJaxeState();
+                Refresh();
+            },
+            MoveJaxeFolder);
+
         AddFolderSection("ReVIctory", _config.ReVIctoryFolder, null,
             () =>
             {
@@ -415,6 +429,38 @@ public partial class MainWindow
         _config.FoxHoundFolder = target;
         _configService.Save(_config);
         UpdateFoxHoundState();
+        RefreshFoldersPage();
+    }
+
+    /// <summary>Moves everything in Jaxe's folder (the program, jaxe.ini, saves, cache and logs) to a folder the user picks.</summary>
+    private void MoveJaxeFolder()
+    {
+        if (_jaxeBusy) return;
+        var source = JaxeRoot;
+        if (!Directory.Exists(source)) return;
+        var target = PickFolder("Choose the new folder for Jaxe", source);
+        if (target == null || string.Equals(target.TrimEnd('\\'), source.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) return;
+        if (Process.GetProcessesByName("jaxe").Length > 0)
+        {
+            LocBox.Show("Close Jaxe first, then move its folder.", "Folders", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+        try
+        {
+            foreach (var file in Directory.GetFiles(source))
+                File.Move(file, Path.Combine(target, Path.GetFileName(file)));
+            foreach (var dir in Directory.GetDirectories(source))
+                Directory.Move(dir, Path.Combine(target, Path.GetFileName(dir)));
+        }
+        catch (Exception ex)
+        {
+            LocBox.Show("Could not move everything: " + ex.Message, "Folders", MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
+        }
+        JaxeFolderOverride = target;
+        _config.JaxeFolder = target;
+        _configService.Save(_config);
+        UpdateJaxeState();
         RefreshFoldersPage();
     }
 }

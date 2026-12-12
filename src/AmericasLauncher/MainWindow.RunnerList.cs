@@ -182,18 +182,20 @@ public partial class MainWindow
         _ = OnRunnerSelectionChangedAsync();
     }
 
-    // ---- Page runners: Darner, FoxHound, ReVIctory -----------------------------------------------------------------
+    // ---- Page runners: Darner, FoxHound, Jaxe, ReVIctory --------------------------------------------------------------
     // Listed here as well as in the sidebar. Their own pages install, start and set them up: the Launch panel only
     // shows their state and calls those pages' handlers. CNF stays on its own page and is not listed.
 
     private readonly RunnerProfile _foxHoundItem = new() { Id = "foxhound", Name = "FoxHound", Notes = "Settings on its own page" };
+    private readonly RunnerProfile _jaxeItem = new() { Id = "jaxe", Name = "Jaxe", Notes = "AMD Radeon RX 6000 and newer", IsNew = true };
     private readonly RunnerProfile _reVIctoryItem = new() { Id = "revictory", Name = "ReVIctory", Notes = "Settings on its own page" };
 
-    /// <summary>Darner (its entry in Data\runners.json), FoxHound and ReVIctory, in the sidebar's order.</summary>
+    /// <summary>Darner (its entry in Data\runners.json), FoxHound, Jaxe and ReVIctory, in the sidebar's order.</summary>
     private IEnumerable<RunnerProfile> PageRunners()
     {
         if (_profiles?.FirstOrDefault(IsNvidiaProfile) is { } darner) yield return darner;
         yield return _foxHoundItem;
+        yield return _jaxeItem;
         yield return _reVIctoryItem;
     }
 
@@ -202,23 +204,27 @@ public partial class MainWindow
         p.IsPageRunner ? PageRunnerInstalled(p) : _runners.IsInstalled(p);
 
     private bool PageRunnerInstalled(RunnerProfile p) =>
-        IsNvidiaProfile(p) ? NvidiaInstalled : SameId(p.Id, "foxhound") ? FoxHoundInstalled : ReVIctoryInstalled;
+        IsNvidiaProfile(p) ? NvidiaInstalled : SameId(p.Id, "foxhound") ? FoxHoundInstalled : SameId(p.Id, "jaxe") ? JaxeInstalled : ReVIctoryInstalled;
 
     /// <summary>Downloading, checking or unpacking on its page.</summary>
     private bool PageRunnerBusy(RunnerProfile p) =>
-        IsNvidiaProfile(p) ? _nvidiaBusy : SameId(p.Id, "foxhound") ? _foxBusy : _reviBusy;
+        IsNvidiaProfile(p) ? _nvidiaBusy : SameId(p.Id, "foxhound") ? _foxBusy : SameId(p.Id, "jaxe") ? _jaxeBusy : _reviBusy;
 
-    /// <summary>Darner and ReVIctory run inside the launcher (their log is on their page); FoxHound runs in its own window.</summary>
+    /// <summary>Darner and ReVIctory run inside the launcher (their log is on their page); FoxHound and Jaxe run in their own window.</summary>
     private bool PageRunnerRunning(RunnerProfile p) =>
-        IsNvidiaProfile(p) ? _nvidiaRunning : !SameId(p.Id, "foxhound") && _reviRunning;
+        IsNvidiaProfile(p) ? _nvidiaRunning : !OwnWindowRunner(p) && _reviRunning;
+
+    /// <summary>FoxHound and Jaxe: standalone programs with their own window. Not stopped from here, no console on Launch.</summary>
+    private static bool OwnWindowRunner(RunnerProfile p) => SameId(p.Id, "foxhound") || SameId(p.Id, "jaxe");
 
     private (string Exe, string Tag) PageRunnerFiles(RunnerProfile p) =>
         IsNvidiaProfile(p) ? (NvidiaExe, _config.NvidiaTag)
         : SameId(p.Id, "foxhound") ? (FoxHoundExe, _config.FoxHoundTag)
+        : SameId(p.Id, "jaxe") ? (JaxeExe, JaxeVersion.Length == 0 ? "" : "v" + JaxeVersion)
         : (ReVIctoryExe, _config.ReVIctoryTag);
 
     private RadioButton PageRunnerNavButton(RunnerProfile p) =>
-        IsNvidiaProfile(p) ? NvidiaNavButton : SameId(p.Id, "foxhound") ? FoxHoundNavButton : ReVIctoryNavButton;
+        IsNvidiaProfile(p) ? NvidiaNavButton : SameId(p.Id, "foxhound") ? FoxHoundNavButton : SameId(p.Id, "jaxe") ? JaxeNavButton : ReVIctoryNavButton;
 
     /// <summary>
     /// The page runners' cards follow their own installed check (green = installed, dark = not). Called when the list is
@@ -301,7 +307,7 @@ public partial class MainWindow
         PageRunnerNoteText.Visibility = Visibility.Collapsed;
         // Darner and ReVIctory run inside the launcher: while one runs, the primary button stops it.
         VodkaCheckButton.Visibility = Visibility.Collapsed;
-        var stoppable = running && !SameId(page.Id, "foxhound");
+        var stoppable = running && !OwnWindowRunner(page);
         LaunchButton.Content = stoppable ? "■  Stop Game" : installed ? "▶  Launch Game" : "Install";
         LaunchButton.IsEnabled = idle || stoppable;
         InstallButton.Content = "Install / Update";
@@ -338,6 +344,7 @@ public partial class MainWindow
     {
         if (!PageRunnerInstalled(p)) { PageRunnerInstall(p); return; }
         if (SameId(p.Id, "foxhound")) { FoxHoundOpen_Click(this, new RoutedEventArgs()); return; }
+        if (SameId(p.Id, "jaxe")) { JaxePlay_Click(this, new RoutedEventArgs()); return; }
         // Darner and ReVIctory now show their console here, so the game starts (and stops) without leaving Launch.
         if (PageRunnerRunning(p))
         {
@@ -359,6 +366,7 @@ public partial class MainWindow
         {
             if (IsNvidiaProfile(p)) NvidiaInstall_Click(this, new RoutedEventArgs());
             else if (SameId(p.Id, "foxhound")) FoxHoundInstall_Click(this, new RoutedEventArgs());
+            else if (SameId(p.Id, "jaxe")) JaxeInstall_Click(this, new RoutedEventArgs());
             else ReVIctoryInstall_Click(this, new RoutedEventArgs());
         });
     }
@@ -472,7 +480,7 @@ public partial class MainWindow
     }
 
     private TextBlock PageRunnerStatusText(RunnerProfile p) =>
-        IsNvidiaProfile(p) ? NvidiaStatusText : SameId(p.Id, "foxhound") ? FoxHoundStatusText : ReVIctoryStatusText;
+        IsNvidiaProfile(p) ? NvidiaStatusText : SameId(p.Id, "foxhound") ? FoxHoundStatusText : SameId(p.Id, "jaxe") ? JaxeStatusText : ReVIctoryStatusText;
 
     /// <summary>Check for updates on Launch: its page's own check (the answer shows in the status line under the name).</summary>
     private void PageRunnerCheck_Click(object sender, RoutedEventArgs e)
@@ -480,6 +488,7 @@ public partial class MainWindow
         if (Selected is not { IsPageRunner: true } p) return;
         if (IsNvidiaProfile(p)) NvidiaCheck_Click(sender, e);
         else if (SameId(p.Id, "foxhound")) FoxHoundCheck_Click(sender, e);
+        else if (SameId(p.Id, "jaxe")) JaxeCheck_Click(sender, e);
         else ReVIctoryCheck_Click(sender, e);
     }
 
@@ -488,6 +497,7 @@ public partial class MainWindow
     {
         if (Selected is not { IsPageRunner: true } p) return;
         if (SameId(p.Id, "foxhound")) { FoxHoundReleases_Click(sender, e); return; }
+        if (SameId(p.Id, "jaxe")) { JaxeReleases_Click(sender, e); return; }
         if (!IsNvidiaProfile(p)) { ReVIctoryReleases_Click(sender, e); return; }
         NvidiaReleases_Click(sender, e);
     }
@@ -516,7 +526,7 @@ public partial class MainWindow
 
         var onLaunch = LaunchView.Visibility == Visibility.Visible;
         var page = Selected is { IsPageRunner: true } sp ? sp : null;
-        Grid? wanted = !onLaunch || page == null || SameId(page.Id, "foxhound") ? null
+        Grid? wanted = !onLaunch || page == null || OwnWindowRunner(page) ? null
             : IsNvidiaProfile(page) ? NvidiaConsole : ReVIctoryConsole;
 
         void Home(Grid console, Border home)

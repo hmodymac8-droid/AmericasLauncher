@@ -1525,5 +1525,32 @@ Install Stable ||| Встановити стабільну
 Install Experimental ||| Встановити експериментальну
 The commit of the latest GitHub release (recommended). ||| Коміт останнього релізу на GitHub (рекомендовано).
 The latest commit of the development branch. May be unstable. ||| Останній коміт гілки розробки. Може бути нестабільним.
+# Jaxe
+  by MrEikka |||   від MrEikka
+by MrEikka ||| від MrEikka
+AMD Radeon RX 6000 and newer ||| AMD Radeon RX 6000 і новіші
+Choose a Jaxe release to download: ||| Виберіть реліз Jaxe для завантаження:
+Choose the folder for Jaxe ||| Виберіть папку для Jaxe
+Choose the new folder for Jaxe ||| Виберіть нову папку для Jaxe
+Close Jaxe first, then move its folder. ||| Спочатку закрийте Jaxe, потім перемістіть його папку.
+Could not start Jaxe: {0} ||| Не вдалося запустити Jaxe: {0}
+Downloading Jaxe... ||| Завантаження Jaxe...
+Downloads the newest stable Jaxe release. Your settings, saves, shader cache and logs are kept. ||| Завантажує найновіший стабільний реліз Jaxe. Ваші налаштування, збереження, кеш шейдерів і журнали зберігаються.
+First start: choose your game folder and graphics card profile in Jaxe's window, then press Play there. After that, Play here uses those settings. ||| Перший запуск: у вікні Jaxe виберіть папку гри та профіль відеокарти й натисніть там «Грати». Після цього «Грати» тут використовує ці налаштування.
+For AMD Radeon cards (RX 6000 and newer). Install downloads the Jaxe zip and unpacks it; your settings, saves, shader cache and logs are kept when you update. ||| Для відеокарт AMD Radeon (RX 6000 і новіші). Встановлення завантажує zip Jaxe і розпаковує його; під час оновлення ваші налаштування, збереження, кеш шейдерів і журнали зберігаються.
+Install last downloads the newest stable Jaxe. Install old lets you pick any release. ||| «Встановити останню» завантажує найновіший стабільний Jaxe. «Встановити стару» дає змогу вибрати будь-який реліз.
+Jaxe Settings ||| Налаштування Jaxe
+Jaxe is already running. ||| Jaxe вже запущено.
+Jaxe or its launcher window is still open. Close them, then install again. ||| Jaxe або його вікно лаунчера ще відкриті. Закрийте їх, потім встановіть знову.
+No releases with a jaxe zip were found. ||| Не знайдено релізів із zip Jaxe.
+Opening Jaxe's window... ||| Відкриття вікна Jaxe...
+Opens Jaxe's own window: every setting, the graphics card profile, shader compiling and its tools. ||| Відкриває власне вікно Jaxe: усі налаштування, профіль відеокарти, компіляцію шейдерів та його інструменти.
+Pick any Jaxe release. ||| Виберіть будь-який реліз Jaxe.
+Starting the game with your Jaxe settings. Its log is in the logs folder of Jaxe. ||| Гра запускається з вашими налаштуваннями Jaxe. Її журнал у папці logs Jaxe.
+Starts the game with the settings saved in Jaxe's own window. ||| Запускає гру з налаштуваннями, збереженими у власному вікні Jaxe.
+Tip: the first time, open Jaxe Settings, pick your game folder and your graphics card's profile, and press Play there: it compiles the shaders once. After that, Play here starts the game with those settings. ||| Порада: першого разу відкрийте «Налаштування Jaxe», виберіть папку гри та профіль своєї відеокарти й натисніть там «Грати»: шейдери скомпілюються один раз. Після цього «Грати» тут запускає гру з цими налаштуваннями.
+the download is incomplete ({n0} of {n1} bytes). ||| завантаження неповне ({n0} з {n1} байтів).
+the latest release has no jaxe zip. Use the Releases page. ||| в останньому релізі немає zip Jaxe. Скористайтеся сторінкою релізів.
+the zip has no jaxe launcher. ||| у zip немає лаунчера Jaxe.
 """;
 }
