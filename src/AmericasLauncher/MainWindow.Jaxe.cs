@@ -346,8 +346,9 @@ public partial class MainWindow
         }
         try
         {
-            StartJaxeScript(noGui: true);
+            var starter = StartJaxeScript(noGui: true);
             _jaxeNote = "Starting the game with your Jaxe settings. Its log is in the logs folder of Jaxe.";
+            WatchJaxeGame(starter);
         }
         catch (Exception ex)
         {
@@ -376,6 +377,7 @@ public partial class MainWindow
         {
             _jaxeWindow = StartJaxeScript(noGui: false);
             WatchJaxeWindowOpening(_jaxeWindow);
+            WatchJaxeGame(_jaxeWindow);   // Play in Jaxe's own window counts too
         }
         catch (Exception ex)
         {
@@ -416,6 +418,65 @@ public partial class MainWindow
             });
         });
         return process;
+    }
+
+    private bool _jaxeGameWatching;
+
+    /// <summary>
+    /// Play time for Jaxe. Its script starts bin\jaxe.exe and exits without waiting for it, so the game process itself is
+    /// watched: counting starts when the game appears and stops when it exits. The watch lasts while
+    /// <paramref name="starter"/> runs (Jaxe's window can start the game several times) and 60 s after it.
+    /// </summary>
+    private async void WatchJaxeGame(Process starter)
+    {
+        if (_jaxeGameWatching) return;   // one watch at a time: a second would count the same game twice
+        _jaxeGameWatching = true;
+        try
+        {
+            while (true)
+            {
+                var deadline = DateTime.UtcNow.AddSeconds(60);
+                Process? game;
+                while ((game = FindJaxeGame()) == null)
+                {
+                    if (!IsRunning(starter) && DateTime.UtcNow > deadline) return;
+                    await Task.Delay(2000);
+                }
+                PlayTimeStart("jaxe", "Jaxe");
+                try { await game.WaitForExitAsync(); }
+                catch { /* no access to the process: it is polled below */ }
+                while (!game.HasExited) await Task.Delay(2000);
+                if (PlayTimeStop("jaxe") is { } played)
+                {
+                    _jaxeNote = played;
+                    UpdateJaxeState();
+                }
+                if (!IsRunning(starter)) return;
+            }
+        }
+        catch { /* the watch only counts play time; Play itself is not affected */ }
+        finally { _jaxeGameWatching = false; }
+
+        static bool IsRunning(Process p)
+        {
+            try { return !p.HasExited; } catch { return false; }
+        }
+    }
+
+    /// <summary>The running jaxe.exe of this Jaxe folder (another copy of Jaxe elsewhere is not counted).</summary>
+    private Process? FindJaxeGame()
+    {
+        var exe = Path.GetFullPath(Path.Combine(JaxeRoot, "bin", "jaxe.exe"));
+        foreach (var p in Process.GetProcessesByName("jaxe"))
+        {
+            try
+            {
+                if (string.Equals(p.MainModule?.FileName, exe, StringComparison.OrdinalIgnoreCase)) return p;
+            }
+            catch { /* another user's or an elevated process */ }
+            p.Dispose();
+        }
+        return null;
     }
 
     /// <summary>Jaxe's own window that Jaxe Settings opened, while it is open.</summary>
