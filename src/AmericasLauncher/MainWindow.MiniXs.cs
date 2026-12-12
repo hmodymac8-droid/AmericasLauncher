@@ -274,7 +274,7 @@ public partial class MainWindow
         var picked = PickFolder("Choose the folder for MiniXS (a minixs folder is created inside it)", current);
         if (picked == null) return;
         var target = Path.Combine(picked, "minixs");
-        if (string.Equals(Path.GetFullPath(target).TrimEnd('\'), Path.GetFullPath(MiniXsService.Dir).TrimEnd('\'), StringComparison.OrdinalIgnoreCase)) return;
+        if (string.Equals(Path.GetFullPath(target).TrimEnd('\\'), Path.GetFullPath(MiniXsService.Dir).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) return;
         try
         {
             if (Directory.Exists(target) && Directory.EnumerateFileSystemEntries(target).Any())
