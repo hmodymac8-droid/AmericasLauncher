@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
 using System.IO;
-using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using AmericasLauncher.Services;
@@ -54,23 +53,6 @@ public partial class MainWindow
     private static string VodkaGameSettingsPath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "larp", "data", "7952987A", "settings.ini");
 
-    private static string? ReadGameValue(string text, string key)
-    {
-        var m = Regex.Match(text, $@"(?m)^\s*{Regex.Escape(key)}\s*=\s*([^\r\n]*?)\s*$");
-        return m.Success ? m.Groups[1].Value : null;
-    }
-
-    /// <summary>Changes one key's value and keeps the file's comments and other lines.</summary>
-    private static void WriteGameValue(string path, string key, string value)
-    {
-        var text = File.ReadAllText(path);
-        var pattern = $@"(?m)^(\s*{Regex.Escape(key)}\s*=\s*)[^\r\n]*";
-        var updated = Regex.IsMatch(text, pattern)
-            ? Regex.Replace(text, pattern, m => m.Groups[1].Value + value)
-            : text + Environment.NewLine + key + " = " + value + Environment.NewLine;
-        if (updated != text) File.WriteAllText(path, updated);
-    }
-
     private void VodkaGameSettings_Click(object sender, RoutedEventArgs e)
     {
         var path = VodkaGameSettingsPath;
@@ -81,7 +63,8 @@ public partial class MainWindow
                 "Game Settings", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
-        var text = File.ReadAllText(path);
+        // Read and write it the way the CNF settings do (CnfIni): by section, last key wins, safe replace.
+        var rows = CnfIni.Rows(File.ReadAllText(path)).ToList();
         var ready = false;
 
         var stack = new StackPanel { Margin = new Thickness(0, 0, 8, 0) };
@@ -111,7 +94,11 @@ public partial class MainWindow
 
         foreach (var setting in GameSettings)
         {
-            var current = ReadGameValue(text, setting.Key) ?? "default";
+            // The key in [picture]; if the file keeps it in another section, that one, so nothing moves.
+            var row = rows.LastOrDefault(r => r.Section == "picture" && r.Key == setting.Key)
+                      ?? rows.LastOrDefault(r => r.Key == setting.Key);
+            var current = row?.Value ?? "default";
+            var save = CnfWriter(path, row?.Section ?? "picture", setting.Key, row?.Value);
             var box = new ComboBox { Style = (Style)FindResource("ModernComboBox"), Margin = new Thickness(0, 4, 0, 10) };
             foreach (var v in setting.Values) box.Items.Add(v);
             if (!setting.Values.Contains(current)) box.Items.Add(current);
@@ -119,8 +106,12 @@ public partial class MainWindow
             box.SelectionChanged += (_, _) =>
             {
                 if (!ready || box.SelectedItem is not string value) return;
-                try { WriteGameValue(path, setting.Key, value); }
-                catch (IOException ex) { Log($"Game settings: {ex.Message}"); }
+                try { save(value); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+                {
+                    Log($"Game settings: {ex.Message}");
+                    LocBox.Show(ex.Message, "Game Settings", MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
             };
             stack.Children.Add(Txt(setting.Label, 13, "Text.Body"));
             stack.Children.Add(box);
