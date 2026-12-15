@@ -21,6 +21,35 @@ jobs:
       - name: Build
         run: dotnet build src/AmericasLauncher/AmericasLauncher.csproj -c Release
 
+      - name: Check translations
+        shell: pwsh
+        run: |
+          $failed = @()
+          foreach ($check in Get-ChildItem tests -Filter check_*.py) {
+            python $check.FullName
+            if ($LASTEXITCODE -ne 0) { $failed += $check.Name }
+          }
+          if ($failed) {
+            Write-Host "::error::Failed checks: $($failed -join ', ')"
+            exit 1
+          }
+
+      # Runs every project under tests/, so a new one is picked up without editing this file.
+      - name: Test
+        shell: pwsh
+        run: |
+          $failed = @()
+          foreach ($project in Get-ChildItem tests -Filter *.csproj -Recurse) {
+            Write-Host "::group::$($project.BaseName)"
+            dotnet run --project $project.FullName -c Release
+            if ($LASTEXITCODE -ne 0) { $failed += $project.BaseName }
+            Write-Host "::endgroup::"
+          }
+          if ($failed) {
+            Write-Host "::error::Failed tests: $($failed -join ', ')"
+            exit 1
+          }
+
       - name: Publish
         run: >
           dotnet publish src/AmericasLauncher/AmericasLauncher.csproj
