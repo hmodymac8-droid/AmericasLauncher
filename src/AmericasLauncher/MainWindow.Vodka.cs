@@ -32,7 +32,14 @@ public partial class MainWindow
         new("MFG", "Universal MFG-Unlocker 1.7.3", @"mfg\MFGUnlocker.dll"),
         new("FSR", "AMD FidelityFX SDK 2.4.0", @"fsr\amd_fidelityfx_loader_dx12.dll"),
         new("XeSS", "Intel XeSS SDK 3.0.2", @"xess\libxess.dll"),
+        new("DLSSLATEWARP", "NVIDIA Reflex 2 Frame Warp 310.7 (optional)", @"dlss\nvngx_latewarp.dll"),
+        // The marker depends on the card (see MarkerOf); the download is the pinned archive, not get-runtimes.ps1.
+        new(DlssNeuralRendering.Key, "NVIDIA DLSS 5 Neural Rendering 310.9.16 (experimental, optional)", ""),
     ];
+
+    /// <summary>The file that shows a runtime is installed: DLSS 5 has one per card generation.</summary>
+    private static string MarkerOf(VodkaRuntime runtime) =>
+        runtime.Key == DlssNeuralRendering.Key ? DlssNeuralRendering.RelativePath : runtime.Marker;
 
     /// <summary>Files changed on this PC block a source update: ask before they are replaced.</summary>
     private bool AskReplaceLocalChanges(string runner, IReadOnlyList<string> files) => Dispatcher.Invoke(() =>
@@ -137,8 +144,8 @@ public partial class MainWindow
         // Build is blue with the yellow dot once a new source is downloaded; otherwise the normal dock colour.
         if (pending)
         {
-            InstallButton.Background = Themed("Accent.Blue");
-            InstallButton.Foreground = Themed("Text.OnAccent");
+            InstallButton.SetResourceReference(Control.BackgroundProperty, "Accent.Blue");
+            InstallButton.SetResourceReference(Control.ForegroundProperty, "Text.OnAccent");
         }
         else
         {
@@ -227,6 +234,7 @@ public partial class MainWindow
             ResizeMode = ResizeMode.NoResize, WindowStartupLocation = WindowStartupLocation.CenterOwner,
             Background = Themed("Surface.Card"), Content = panel
         };
+        ThemeService.ApplyWindowTheme(win);
         select.Click += (_, _) =>
         {
             if (list.SelectedItem is ListBoxItem { Tag: string tag })
@@ -280,6 +288,8 @@ public partial class MainWindow
     /// <summary>Slides the Series S / Series X thumb to the console Vodka starts with (same travel as the MiniXS switch).</summary>
     private void ApplyVodkaConsoleThumb(bool seriesS)
     {
+        VodkaSeriesSButton.SetResourceReference(Control.ForegroundProperty, seriesS ? "Text.OnAccent" : "Text.Secondary");
+        VodkaSeriesXButton.SetResourceReference(Control.ForegroundProperty, seriesS ? "Text.Secondary" : "Text.OnAccent");
         double target = seriesS ? 0 : 101;
         if (Math.Abs(VodkaConsoleThumbOffset.X - target) < 0.5) return;
         var anim = new System.Windows.Media.Animation.DoubleAnimation(target, TimeSpan.FromMilliseconds(180))
@@ -303,7 +313,7 @@ public partial class MainWindow
     private void UpdateRuntimeButtonColor(RunnerProfile? profile)
     {
         var dir = profile != null && IsVodka(profile) ? VodkaOutputDir(profile) : null;
-        var anyInstalled = dir != null && VodkaRuntimes.Any(r => File.Exists(Path.Combine(dir, r.Marker)));
+        var anyInstalled = dir != null && VodkaRuntimes.Any(r => File.Exists(Path.Combine(dir, MarkerOf(r))));
         if (anyInstalled)
         {
             RuntimeButton.ClearValue(Control.BackgroundProperty);
@@ -311,9 +321,9 @@ public partial class MainWindow
             RuntimeButton.ClearValue(Control.BorderBrushProperty);
             return;
         }
-        RuntimeButton.Background = Themed("Badge.AttentionSurface");
-        RuntimeButton.Foreground = Themed("Status.AttentionStrong");
-        RuntimeButton.BorderBrush = Themed("Accent.Gold");
+        RuntimeButton.SetResourceReference(Control.BackgroundProperty, "Badge.AttentionSurface");
+        RuntimeButton.SetResourceReference(Control.ForegroundProperty, "Status.AttentionStrong");
+        RuntimeButton.SetResourceReference(Control.BorderBrushProperty, "Accent.Gold");
     }
 
     private void Runtime_Click(object sender, RoutedEventArgs e)
@@ -396,18 +406,18 @@ public partial class MainWindow
         return VodkaProfileResult(code, profile.Name);
     }
 
-    /// <summary>Ultimate Edition Upgrade and Vice City Pack store ids, read by Vodka's xstore module from LARP_OWNED.</summary>
+    /// <summary>Ultimate Edition Upgrade and Vice City Pack store ids, read by the game's xstore module from LARP_OWNED (KOVAK_OWNED for Project-Kovak).</summary>
     private const string VodkaOwnedIds = "9PN4LLBR8RCH,9PLVSSH8849X";
 
     /// <summary>
-    /// Adds LARP_OWNED with both store ids to Vodka's launch options, keeping the other variables and arguments.
+    /// Adds LARP_OWNED (KOVAK_OWNED for Project-Kovak) with both store ids to the launch options, keeping the other variables and arguments.
     /// The launch options editor reads the same store, so the change shows there too.
     /// </summary>
     private void AddVodkaOwnedDurables(RunnerProfile profile)
     {
         var options = _launchStore.Get(profile.Id);
         var env = new Dictionary<string, string>(options?.Env ?? new(), StringComparer.OrdinalIgnoreCase);
-        env["LARP_OWNED"] = VodkaOwnedIds;
+        env[EnvPrefix(profile) + "OWNED"] = VodkaOwnedIds;
         _launchStore.Set(profile.Id, new RunnerLaunchOptions { Env = env, ExtraArgs = options?.ExtraArgs ?? "" });
         if (_launchStore.Save() is { } saveError)
         {
@@ -437,10 +447,8 @@ public partial class MainWindow
         {
             Content = "Ultimate Edition", Style = (Style)FindResource("SecondaryButton"),
             Padding = new Thickness(18, 8, 18, 8), Margin = new Thickness(8, 0, 0, 12),
-            ToolTip = "Adds the Ultimate Edition and Vice City Pack store ids to Vodka's launch options (LARP_OWNED)."
+            ToolTip = "Adds the Ultimate Edition and Vice City Pack store ids to the launch options (" + EnvPrefix(profile) + "OWNED)."
         };
-        // LARP_OWNED is read by Vodka's own store module only; Project-Kovak does not use it.
-        if (IsKovak(profile)) ownedDurables.Visibility = Visibility.Collapsed;
         ownedDurables.Click += (_, _) => AddVodkaOwnedDurables(profile);
 
         var downloadAll = new Button
@@ -495,7 +503,7 @@ public partial class MainWindow
             }
             foreach (var runtime in VodkaRuntimes)
             {
-                var installed = dir != null && File.Exists(Path.Combine(dir, runtime.Marker));
+                var installed = dir != null && File.Exists(Path.Combine(dir, MarkerOf(runtime)));
                 var grid = new Grid { Margin = new Thickness(0, 0, 0, 8) };
                 grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
                 grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -543,7 +551,8 @@ public partial class MainWindow
             finally { applyingProfile = busy = false; Refresh(); }
         };
         win.Closing += (_, e) => { if (applyingProfile) e.Cancel = true; };
-        downloadAll.Click += async (_, _) => await RunAsync(VodkaRuntimes.Select(r => r.Key).ToArray());
+        // Neural Rendering is left out of "download all": it is experimental, off by default and a 745 MB archive.
+        downloadAll.Click += async (_, _) => await RunAsync(VodkaRuntimes.Select(r => r.Key).Where(k => k != DlssNeuralRendering.Key).ToArray());
 
         Refresh();
         win.Content = DialogLayout(new UIElement[]
@@ -603,6 +612,22 @@ public partial class MainWindow
 
     private async Task<bool> RunVodkaRuntimeDownloadAsync(RunnerProfile profile, string[] keys, Action<string> log, string? destination)
     {
+        if (keys.Contains(DlssNeuralRendering.Key))
+        {
+            // Neural Rendering comes from its own pinned archive; the rest still goes through get-runtimes.ps1.
+            var nrDir = destination ?? VodkaOutputDir(profile);
+            if (nrDir == null)
+            {
+                log("[!!] Vodka's source is not downloaded. Pick 'Install Stable' in the 'Install Source' menu first.");
+                return false;
+            }
+            log($"=== Runtime: {DlssNeuralRendering.Key} into {nrDir} ===");
+            var nrOk = await DlssNeuralRendering.InstallAsync(nrDir, log, CancellationToken.None);
+            var rest = keys.Where(k => k != DlssNeuralRendering.Key).ToArray();
+            if (rest.Length == 0) return nrOk;
+            return nrOk && await RunVodkaRuntimeDownloadAsync(profile, rest, log, destination);
+        }
+
         var source = RunnerService.RunDir(profile);
         var script = Path.Combine(source, "scripts", "get-runtimes.ps1");
         if (File.Exists(script)) return await RunRuntimeScriptAsync(profile, script, source, keys, log, destination);

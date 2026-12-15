@@ -243,7 +243,8 @@ public partial class MainWindow
             : hasUpdate ? ("New Update Available", "Status.Attention")
             : ("Installed", "Status.SuccessVivid");
         CnfStatePill.Text = pill;
-        CnfStatusDot.Fill = CnfStatusLineDot.Fill = ThemeBrushes.Get(dot);
+        CnfStatusDot.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, dot);
+        CnfStatusLineDot.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, dot);
 
         CnfInstallButton.IsEnabled = !_cnfBusy && !_cnfRunning;
         if (CnfGitHubButton != null) CnfGitHubButton.ToolTip = CnfIsCommunity ? CommunityPageFor(CnfActive) : CnfPage;
@@ -825,7 +826,11 @@ public partial class MainWindow
             }
             if (LocBox.Show($"Rename this folder and everything in it?\n\n{folder}\n\nNew name:\n{renamed}",
                     "CNF", MessageBoxButton.YesNo, MessageBoxImage.Warning) != MessageBoxResult.Yes || !CanChangeCnfFolder()) return false;
-            try { Directory.Move(folder, renamed); }
+            try
+            {
+                if (_sharedSaves.Protects(folder, SaveRunners)) throw new IOException("Cannot rename a folder that contains shared saves.");
+                Directory.Move(folder, renamed);
+            }
             catch (Exception ex)
             {
                 LocBox.Show("Could not rename the folder to CNF-Larp: " + ex.Message, "CNF", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -1137,7 +1142,7 @@ public partial class MainWindow
     /// </summary>
     private async Task<bool> CnfInstallAsync(string tag, string url)
     {
-        if (_cnfBusy || _cnfRunning)
+        if (_cnfBusy || _cnfRunning || _switchingSaves)
         {
             _cnfNote = $"Install skipped: CNF is busy (busy={_cnfBusy}, running={_cnfRunning}).";
             UpdateCnfState();
@@ -1257,7 +1262,10 @@ public partial class MainWindow
     private void ApplyCnfConsoleThumb(bool animate)
     {
         if (CnfConsoleThumbOffset is null) return;
-        double target = CnfSelectedIsX() ? 101 : 0;
+        var isX = CnfSelectedIsX();
+        CnfConsoleSButton.SetResourceReference(Control.ForegroundProperty, isX ? "Text.Secondary" : "Text.OnAccent");
+        CnfConsoleXButton.SetResourceReference(Control.ForegroundProperty, isX ? "Text.OnAccent" : "Text.Secondary");
+        double target = isX ? 101 : 0;
         if (!animate)
         {
             // A held animation would override a direct value, so clear it first.
@@ -1406,6 +1414,7 @@ public partial class MainWindow
             LocBox.Show($"{script} is not in the CNF folder. Install CNF again.", "CNF", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
+        if (!BeginSharedPlay(PlayKey(CnfActive), CnfDisplayName(CnfActive))) return;
         var cts = new CancellationTokenSource();
         var watch = new CancellationTokenSource();
         _cnfCts = cts;

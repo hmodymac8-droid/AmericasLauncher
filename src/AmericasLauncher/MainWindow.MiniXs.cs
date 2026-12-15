@@ -68,6 +68,8 @@ public partial class MainWindow
     /// <summary>Slides the Series S / Series X thumb to the console the switch shows (same travel as Larpcity's switch).</summary>
     private void ApplyMiniXsConsoleThumb(bool seriesS)
     {
+        MiniXsSeriesSButton.SetResourceReference(Control.ForegroundProperty, seriesS ? "Text.OnAccent" : "Text.Secondary");
+        MiniXsSeriesXButton.SetResourceReference(Control.ForegroundProperty, seriesS ? "Text.Secondary" : "Text.OnAccent");
         double target = seriesS ? 0 : 101;
         if (Math.Abs(MiniXsConsoleThumbOffset.X - target) < 0.5) return;
         var anim = new System.Windows.Media.Animation.DoubleAnimation(target, TimeSpan.FromMilliseconds(180))
@@ -95,13 +97,14 @@ public partial class MainWindow
 
     private async void MiniXsPlay_Click(object sender, RoutedEventArgs e)
     {
-        if (!MiniXsService.IsInstalled || !_mxReady || !File.Exists(MiniXsGameExe) || BlockedByRunningGame()) return;
+        if (_mxRunning || _mxBusy || !MiniXsService.IsInstalled || !_mxReady || !File.Exists(MiniXsGameExe) || BlockedByRunningGame()) return;
         var state = MiniXsService.LoadState();
+        if (!BeginSharedPlay("minixs", "MiniXS")) return;
         _mxRunning = true;
-        await RefreshMiniXsPageAsync();
-        Log($"MiniXS: play {MiniXsGameExe} ({(state.SeriesS ? "Series S" : "Series X")})");
         try
         {
+            await RefreshMiniXsPageAsync();
+            Log($"MiniXS: play {MiniXsGameExe} ({(state.SeriesS ? "Series S" : "Series X")})");
             // MiniXS keeps its logs, saves and cache in its own folder, not in %LocalAppData%\victory.
             var env = new Dictionary<string, string?>
             {
@@ -121,7 +124,9 @@ public partial class MainWindow
         }
         finally
         {
+            EndSharedPlay("minixs");
             _mxRunning = false;
+            SaveBackupAfterGame();
             await RefreshMiniXsPageAsync();
         }
     }
@@ -222,6 +227,7 @@ public partial class MainWindow
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
             Background = ThemeBrushes.Get("Surface.Card"),
         };
+        ThemeService.ApplyWindowTheme(window);
         install.Click += (_, _) =>
         {
             if (list.SelectedIndex < 0) return;
@@ -364,6 +370,7 @@ public partial class MainWindow
             Background = ThemeBrushes.Get("Surface.Card"),
             Content = panel,
         };
+        ThemeService.ApplyWindowTheme(window);
 
         async Task Refresh()
         {
