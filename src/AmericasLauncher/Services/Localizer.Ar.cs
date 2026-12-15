@@ -2184,6 +2184,7 @@ Theme ||| المظهر
 Dark ||| داكن
 Light ||| فاتح
 System ||| النظام
+Off by default. Turn it on to share one save folder between runners of the same game. Each runner keeps its own settings. ||| متوقف افتراضيًا. فعّله لمشاركة مجلد حفظ واحد بين المشغّلات للعبة نفسها. يحتفظ كل مشغّل بإعداداته.
 Project-Kovak ||| Project-Kovak
 Vodka style - Xbox Series runtime ||| بأسلوب Vodka - ملفات تشغيل Xbox Series
 """;

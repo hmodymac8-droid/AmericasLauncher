@@ -2185,6 +2185,7 @@ Theme ||| Тема
 Dark ||| Темна
 Light ||| Світла
 System ||| Системна
+Off by default. Turn it on to share one save folder between runners of the same game. Each runner keeps its own settings. ||| Вимкнено за замовчуванням. Увімкніть, щоб раннери однієї гри використовували одну папку збережень. Кожен раннер зберігає власні налаштування.
 Project-Kovak ||| Project-Kovak
 Vodka style - Xbox Series runtime ||| У стилі Vodka — runtime-файли Xbox Series
 """;
