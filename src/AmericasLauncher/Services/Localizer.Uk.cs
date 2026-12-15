@@ -2147,5 +2147,7 @@ Opens the hosting guide. ||| Відкриває посібник з розміщ
 Multiplayer for Larp: see each other, drive, fight and talk together. Install asks which runner it is for. Host server explains how to run a server. ||| Мультиплеєр для Larp: бачити одне одного, їздити, битися й розмовляти разом. Встановлення питає, для якого раннера. Розміщення сервера пояснює, як його запустити.
 Vodka-RDNA ||| Vodka-RDNA
 Vodka - AMD Radeon ||| Vodka — AMD Radeon
+Project-Kovak ||| Project-Kovak
+Vodka style - Xbox Series runtime ||| У стилі Vodka — runtime-файли Xbox Series
 """;
 }
