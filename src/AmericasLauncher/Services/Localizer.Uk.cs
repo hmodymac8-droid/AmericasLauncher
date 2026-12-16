@@ -2186,6 +2186,9 @@ Dark ||| Темна
 Light ||| Світла
 System ||| Системна
 Off by default. Turn it on to share one save folder between runners of the same game. Each runner keeps its own settings. ||| Вимкнено за замовчуванням. Увімкніть, щоб раннери однієї гри використовували одну папку збережень. Кожен раннер зберігає власні налаштування.
+Use Pre-Settings ||| Застосувати готові налаштування
+Sets the runtime files, Ultimate Edition, launch options and game settings for an AMD or NVIDIA card. ||| Налаштовує Runtime-файли, Ultimate Edition, параметри запуску й налаштування гри для карти AMD або NVIDIA.
+Hide this notice ||| Сховати це повідомлення
 Project-Kovak ||| Project-Kovak
 Vodka style - Xbox Series runtime ||| У стилі Vodka — runtime-файли Xbox Series
 """;

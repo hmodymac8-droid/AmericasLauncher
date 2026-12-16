@@ -2286,6 +2286,7 @@ Choose a {0} release to download: ||| اختر إصدار {0} الذي تريد 
 {n0} of {n1} components ||| {n0} من {n1} مكوّنات
 Use Pre-Settings ||| استخدام الإعدادات الجاهزة
 Sets the runtime files, Ultimate Edition, launch options and game settings for an AMD or NVIDIA card. ||| يضبط ملفات التشغيل وUltimate Edition وخيارات التشغيل وإعدادات اللعبة لكرت AMD أو NVIDIA.
+Hide this notice ||| إخفاء هذا التنبيه
 Project-Kovak ||| Project-Kovak
 Vodka style - Xbox Series runtime ||| بأسلوب Vodka - ملفات تشغيل Xbox Series
 """;
