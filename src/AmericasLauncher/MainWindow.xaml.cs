@@ -131,11 +131,9 @@ public partial class MainWindow : Window
         DiscordRpcService.SetEnabled(_config.DiscordRpcEnabled);
         ReviewBeforeBuildToggle.IsChecked = _config.ReviewBeforeBuild;
         ApplyReviewBeforeBuild();
-        ShowPreLaunchTipsToggle.IsChecked = _config.ShowPreLaunchTips;
         SteamShowGameNameToggle.IsChecked = _config.SteamShowGameName;
         SteamGameNameBox.Text = _config.SteamGameName;
         SteamUpdateLabels();
-        ApplyShowPreLaunchTips();
         ControllerNavToggle.IsChecked = _config.EnableControllerNavigation;
         ApplyControllerNav();
         InitControllerNavigation();
@@ -592,6 +590,14 @@ public partial class MainWindow : Window
     private void UpdateNvidiaState()
     {
         if (NvidiaStatusText == null) return;
+        UpdateNvidiaButtons();
+        SyncPageRunnerStates();   // its card and panel on the Launch page
+    }
+
+    /// <summary>Darner's status line, pill and buttons. Also used by the Launch card, which has no sync of its own.</summary>
+    private void UpdateNvidiaButtons()
+    {
+        if (NvidiaStatusText == null) return;
         var installed = NvidiaInstalled;
         if (!_nvidiaBusy)
             NvidiaStatusText.Text = installed
@@ -606,7 +612,6 @@ public partial class MainWindow : Window
             ? Visibility.Visible : Visibility.Collapsed;
         NvidiaUninstallButton.IsEnabled = !_nvidiaBusy && !_nvidiaRunning;
         SetPagePill(NvidiaPill, NvidiaPillDot, NvidiaLineDot, _nvidiaRunning, _nvidiaBusy, installed);
-        SyncPageRunnerStates();   // its card and panel on the Launch page
     }
 
     private void NvidiaLog(string msg) => _nvidiaLogQueue.Enqueue(msg);
@@ -1553,8 +1558,8 @@ public partial class MainWindow : Window
         var installed = _launchProfiles.Where(p => !p.IsPageRunner && RunnerInstalled(p)).ToList();   // page runners have their own settings, not launch options
         if (!_vodkaOnCnf && _profiles.FirstOrDefault(IsVodkaOnly) is { } vodka && RunnerInstalled(vodka))
             installed.Add(vodka);
-        // The other Vodka family runners (Vodka-RDNA and Project-Kovak) are listed here too, whether or not they are on Launch.
-        foreach (var family in new[] { "vodka-rdna", "kovak" })
+        // Vodka-RDNA is listed here too, whether or not it is on Launch.
+        foreach (var family in new[] { "vodka-rdna" })
             if (_profiles.FirstOrDefault(p => p.Id == family) is { } member && RunnerInstalled(member) && installed.All(p => p.Id != family))
                 installed.Add(member);
         var requested = _launchOptionsTarget;
@@ -2183,7 +2188,7 @@ public partial class MainWindow : Window
         }
         finally
         {
-            CheckLauncherUpdateButton.IsEnabled = true;
+            CheckLauncherUpdateButton.IsEnabled = !_launcherUpdating;
         }
     }
 
@@ -2237,6 +2242,8 @@ public partial class MainWindow : Window
     private void EndLauncherUpdate()
     {
         _launcherUpdating = false;
+        CheckLauncherUpdateButton.IsEnabled = true;
+        OpenReleaseButton.IsEnabled = true;
         if (!_updateLockedWindow) return;
         _updateLockedWindow = false;
         IsEnabled = true;
@@ -2320,6 +2327,8 @@ public partial class MainWindow : Window
                     }
                     if (_launcherUpdating) return;   // Update Now was clicked first
                     _launcherUpdating = true;
+                    CheckLauncherUpdateButton.IsEnabled = false;
+                    OpenReleaseButton.IsEnabled = false;
                     AutoUpdateBannerText.Text = $"Updating to {res.LatestVersion}... the launcher restarts by itself.";
                     AutoUpdateBanner.Visibility = Visibility.Visible;
                     try
@@ -2546,21 +2555,6 @@ public partial class MainWindow : Window
         _configService.Save(_config);
         ApplyReviewBeforeBuild();
         _ = RefreshVersionAsync();
-    }
-
-    private void ShowPreLaunchTips_Changed(object sender, RoutedEventArgs e)
-    {
-        if (_config is null) return;   // the XAML sets IsChecked before the config is loaded: nothing to save yet
-        var enabled = ShowPreLaunchTipsToggle.IsChecked == true;
-        if (_config.ShowPreLaunchTips == enabled) return;   // set at startup
-        _config.ShowPreLaunchTips = enabled;
-        _configService.Save(_config);
-        ApplyShowPreLaunchTips();
-    }
-
-    private void ApplyShowPreLaunchTips()
-    {
-        ShowPreLaunchTipsToggle.Content = _config.ShowPreLaunchTips ? "Show Pre-launch Tips: ON" : "Show Pre-launch Tips: OFF";
     }
 
     /// <summary>
@@ -3090,6 +3084,13 @@ public partial class MainWindow : Window
     {
         if (Selected is not { } profile) return;
         if (profile.IsPageRunner) { PageRunnerInstall(profile); return; }   // its own Install menu
+        if (RunnerService.IsChannelRunner(profile) && !_config.ReviewBeforeBuild && !_vodkaBuildingAfterDownload)
+        {
+            // Review Before Build off: Install / Update opens the Stable / Select Version menu; the build follows the download.
+            VodkaSourceMenu.PlacementTarget = InstallButton;
+            VodkaSourceMenu.IsOpen = true;
+            return;
+        }
         if (!RequireGamePaths()) return;
         if (RunnerService.LinkedExe(profile) != null) return;
         if (RunnerService.IsChannelRunner(profile))
@@ -3103,6 +3104,8 @@ public partial class MainWindow : Window
             // Grey Build: nothing new to build. A source whose exe is missing (failed or deleted build) can still be built.
             if (!VodkaBuildPending(profile) && _runners.IsInstalled(profile)) return;
         }
+        // A first download and first build of Vodka or Vodka-RDNA: Use Pre-Settings opens by itself when the build is done.
+        var firstBuild = !_runners.IsInstalled(profile);
         SetBusy(true);
         try
         {
@@ -3112,6 +3115,9 @@ public partial class MainWindow : Window
             _config.SelectedRunnerId = profile.Id;
             _configService.Save(_config);
             if (ok && RunnerService.IsChannelRunner(profile)) VodkaSource.MarkBuilt(RunnerService.SourceDir(profile));
+            if (ok && firstBuild && profile.Id is "vodka" or "vodka-rdna")
+                Dispatcher.BeginInvoke(new Action(() => VodkaPreSettings_Click(this, new RoutedEventArgs())),
+                    System.Windows.Threading.DispatcherPriority.ApplicationIdle);
 
             if (ok)
             {
@@ -3136,57 +3142,6 @@ public partial class MainWindow : Window
             if (RunnerService.IsChannelRunner(profile)) UpdateRunnerLegendAndButtons(Selected);
             UpdateCnfCards();   // the green tick on the Vodka card follows the build at once
         }
-    }
-
-    /// <summary>
-    /// The "Before you launch" tips. Returns true to start the game. "Don't show this again" turns the
-    /// tips off for later launches; the switch in Settings turns them back on.
-    /// </summary>
-    private bool ConfirmBeforeLaunch()
-    {
-        if (!_config.ShowPreLaunchTips) return true;
-
-        var tips =
-            "Before the game starts:\n\n" +
-            "• The Pipeline option no longer exists. The game already collects its cache while you play. " +
-            "By the second or third time you play, the pipelines are built.\n\n" +
-            "• The Xbox Series S / X option does not work with some runners. If you get a black screen or a crash, " +
-            "try the other Xbox Series version.\n\n" +
-            "• Using each runner's recommended settings is advised. You can see the recommended settings and what " +
-            "they do in Settings.";
-
-        var dontShowAgain = new CheckBox
-        {
-            Content = Localizer.T("Don't show this again"),
-            Foreground = Themed("Text.BodyMuted"),
-            Margin = new Thickness(0, 6, 0, 0)
-        };
-        var launch = new Button
-        {
-            Content = Localizer.T("Launch"), Style = (Style)FindResource("PatriotBlueButton"),
-            Padding = new Thickness(22, 8, 22, 8), IsDefault = true, Margin = new Thickness(0, 0, 8, 0)
-        };
-        var cancel = new Button
-        {
-            Content = Localizer.T("Cancel"), Style = (Style)FindResource("SecondaryButton"),
-            Padding = new Thickness(18, 8, 18, 8), IsCancel = true
-        };
-
-        var win = NewDialog(Localizer.T("Before you launch"), 560, 420);
-        var start = false;
-        launch.Click += (_, _) => { start = true; win.Close(); };
-        cancel.Click += (_, _) => win.Close();
-        win.Content = DialogLayout(new UIElement[] { Txt(Localizer.T(tips)), dontShowAgain }, launch, cancel);
-        win.ShowDialog();
-
-        if (start && dontShowAgain.IsChecked == true)
-        {
-            _config.ShowPreLaunchTips = false;
-            _configService.Save(_config);
-            ShowPreLaunchTipsToggle.IsChecked = false;   // its handler saves the same value again
-            ApplyShowPreLaunchTips();
-        }
-        return start;
     }
 
     private async void Launch_Click(object sender, RoutedEventArgs e)
@@ -3244,8 +3199,6 @@ public partial class MainWindow : Window
         // Vodka cannot start without the Direct3D 12 runtime next to vodka.exe: get it first (#625, #647).
         if (IsVodka(profile) && !await EnsureVodkaD3D12Async(profile)) return;
 
-        // Tell the player what changed before the game starts; Cancel keeps the game from starting.
-        if (!ConfirmBeforeLaunch()) return;
         if (!BeginSharedPlay(profile.Id, DiscordBuildName(profile))) return;
 
         var cts = new CancellationTokenSource();

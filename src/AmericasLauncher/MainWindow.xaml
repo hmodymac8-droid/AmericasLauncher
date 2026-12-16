@@ -561,7 +561,7 @@
                             </RadioButton>
                             <RadioButton x:Name="NvidiaNavButton" GroupName="Nav"
                                          Style="{StaticResource NavSubRadioStyle}"
-                                         Checked="Nav_Checked">
+                                         Checked="Nav_Checked" Visibility="Collapsed">
                                 <Grid>
                                     <TextBlock Text="Darner" HorizontalAlignment="Left" VerticalAlignment="Center"/>
                                     <TextBlock Text="DN" Tag="Monogram" Visibility="Collapsed" HorizontalAlignment="Center" TextAlignment="Center"
@@ -1231,6 +1231,10 @@
                                             <Button x:Name="RuntimeButton" Style="{StaticResource DockButton}" Tag="&#xE896;" Content="Runtime" Margin="0,0,10,8"
                                                     Visibility="Collapsed" ToolTip="Download the runtime files (DLSS, Streamline, FSR, ...) next to vodka.exe."
                                                     Click="Runtime_Click"/>
+                                            <!-- Next to Runtime; shown exactly when Runtime is (Vodka family) -->
+                                            <Button x:Name="VodkaPreSettingsButton" Style="{StaticResource DockButton}" Tag="&#xE713;" Content="Use Pre-Settings" Margin="0,0,10,8"
+                                                    Visibility="{Binding Visibility, ElementName=RuntimeButton}" Click="VodkaPreSettings_Click"
+                                                    ToolTip="Sets the runtime files, Ultimate Edition, launch options and game settings for an AMD or NVIDIA card."/>
                                                                                         <!-- Secondary actions share one dock; what shows depends on the runner (MainWindow.RunnerList.cs) -->
                                             <Border x:Name="LaunchActionDock" Style="{StaticResource ActionDock}" Margin="0,0,10,8">
                                                 <!-- Wraps: in a narrow window (or a long language) the last buttons go to a second line instead of being cut off -->
@@ -1309,6 +1313,29 @@
                                                             Visibility="Collapsed" ToolTip="Uninstall this recomp from your device." Click="Uninstall_Click"/>
                                                 </WrapPanel>
                                             </Border>
+<!-- Darner: its own actions, on its card (MainWindow.RunnerList.cs). Same buttons and handlers as before. -->
+<WrapPanel x:Name="DarnerActionDock" Margin="0,4,0,0" Visibility="Collapsed">
+                                                    <Border Style="{StaticResource ActionDock}" Margin="0,0,10,8">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <Button x:Name="NvidiaInstallButton" Style="{StaticResource DockButton}" Tag="&#xE896;" Content="Install ▾" ToolTip="Install last downloads the newest darner.exe. Install old lets you pick an earlier release. Both ask where to save it." Click="NvidiaInstall_Click"/>
+                                                            <Popup x:Name="NvidiaInstallMenu" PlacementTarget="{Binding ElementName=NvidiaInstallButton}" Placement="Bottom"
+                                                                   StaysOpen="False" AllowsTransparency="True">
+                                                                <Border Style="{StaticResource MenuSurface}">
+                                                                    <StackPanel MinWidth="170">
+                                                                        <Button x:Name="NvidiaInstallLastButton" Style="{StaticResource MenuItemButton}" Content="Install last"
+                                                                                ToolTip="Downloads the newest darner.exe." Click="NvidiaInstallLast_Click"/>
+                                                                        <Button x:Name="NvidiaInstallOldButton" Style="{StaticResource MenuItemButton}" Content="Install old"
+                                                                                ToolTip="Pick an earlier release of darner.exe, for when the newest one is broken." Click="NvidiaInstallOld_Click"/>
+                                                                    </StackPanel>
+                                                                </Border>
+                                                            </Popup>
+                                                            <Button x:Name="NvidiaCheckButton" Style="{StaticResource DockButton}" Tag="&#xE895;" Content="Check for updates" ToolTip="Checks whether the runner has a newer release." Click="NvidiaCheck_Click"/>
+                                                            <Button x:Name="NvidiaPreloadButton" Style="{StaticResource DockButton}" Tag="&#xE945;" Content="Preload shaders"
+                                                            ToolTip="Preloads the shaders once, for this start only, then launches the game." Click="NvidiaPreload_Click"/>
+                                                            <Button x:Name="NvidiaGameSettingsButton" Style="{StaticResource DockButton}" Tag="&#xE713;" Content="Game Settings" Click="NvidiaGameSettings_Click"/>
+                                                        </StackPanel>
+                                                    </Border>
+</WrapPanel>
                                         </WrapPanel>
                                         <!-- MiniXS only: Runtime under Play (yellow while the Direct3D Agility SDK is missing), then the dock with Install and Check for updates -->
                                         <StackPanel x:Name="MiniXsCardRows" Visibility="Collapsed" Margin="0,4,0,0">
@@ -1377,8 +1404,10 @@
                         <Border x:Name="VodkaFirstLaunchCard" Grid.Row="2" Visibility="Collapsed" Style="{StaticResource SubPageCard}" Padding="16,14" Margin="0,12,0,12">
                             <StackPanel>
 <DockPanel>
+                                <Button DockPanel.Dock="Right" Style="{StaticResource CardIconButton}" Content="&#xE8BB;" FontFamily="{DynamicResource Font.Icon}" FontSize="12" Padding="6,2" VerticalAlignment="Top" ToolTip="Hide this notice" AutomationProperties.Name="Hide this notice" Click="VodkaNoticeClose_Click"/>
+                                
                                 <TextBlock DockPanel.Dock="Left" Text="&#xE7BA;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16" Foreground="{DynamicResource Status.Attention}" Margin="0,1,12,0" VerticalAlignment="Top"/>
-                                <TextBlock x:Name="CnfFirstLaunchText" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" LineHeight="19"
+                                <TextBlock x:Name="CnfFirstLaunchText" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" LineHeight="19" Margin="0,0,36,0"
                                 Text="First launch only: Vodka compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once."/>
                                 </DockPanel>
 <DockPanel Margin="0,10,0,0">
@@ -1393,8 +1422,10 @@
                                         <Border x:Name="MiniXsNotesCard" Grid.Row="2" Visibility="Collapsed" Style="{StaticResource SubPageCard}" Padding="16,14" Margin="0,12,0,12">
                                             <StackPanel>
                                                 <DockPanel>
+                                                    <Button DockPanel.Dock="Right" Style="{StaticResource CardIconButton}" Content="&#xE8BB;" FontFamily="{DynamicResource Font.Icon}" FontSize="12" Padding="6,2" VerticalAlignment="Top" ToolTip="Hide this notice" AutomationProperties.Name="Hide this notice" Click="MiniXsNoticeClose_Click"/>
+                                                    
                                                     <TextBlock DockPanel.Dock="Left" Text="&#xE7BA;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16" Foreground="{DynamicResource Status.Attention}" Margin="0,1,12,0" VerticalAlignment="Top"/>
-                                                    <TextBlock FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" LineHeight="19"
+                                                    <TextBlock FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" LineHeight="19" Margin="0,0,36,0"
                                                                Text="First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once."/>
                                                 </DockPanel>
                                                 <DockPanel Margin="0,10,0,0">
@@ -1928,22 +1959,6 @@
                                                 <WrapPanel Margin="0,4,0,0">
                                                     <Border Style="{StaticResource ActionDock}" Margin="0,0,10,8">
                                                         <StackPanel Orientation="Horizontal">
-                                                            <Button x:Name="NvidiaInstallButton" Style="{StaticResource DockButton}" Tag="&#xE896;" Content="Install ▾" ToolTip="Install last downloads the newest darner.exe. Install old lets you pick an earlier release. Both ask where to save it." Click="NvidiaInstall_Click"/>
-                                                            <Popup x:Name="NvidiaInstallMenu" PlacementTarget="{Binding ElementName=NvidiaInstallButton}" Placement="Bottom"
-                                                                   StaysOpen="False" AllowsTransparency="True">
-                                                                <Border Style="{StaticResource MenuSurface}">
-                                                                    <StackPanel MinWidth="170">
-                                                                        <Button x:Name="NvidiaInstallLastButton" Style="{StaticResource MenuItemButton}" Content="Install last"
-                                                                                ToolTip="Downloads the newest darner.exe." Click="NvidiaInstallLast_Click"/>
-                                                                        <Button x:Name="NvidiaInstallOldButton" Style="{StaticResource MenuItemButton}" Content="Install old"
-                                                                                ToolTip="Pick an earlier release of darner.exe, for when the newest one is broken." Click="NvidiaInstallOld_Click"/>
-                                                                    </StackPanel>
-                                                                </Border>
-                                                            </Popup>
-                                                            <Button x:Name="NvidiaCheckButton" Style="{StaticResource DockButton}" Tag="&#xE895;" Content="Check for updates" ToolTip="Checks whether the runner has a newer release." Click="NvidiaCheck_Click"/>
-                                                            <Button x:Name="NvidiaPreloadButton" Style="{StaticResource DockButton}" Tag="&#xE945;" Content="Preload shaders"
-                                                            ToolTip="Preloads the shaders once, for this start only, then launches the game." Click="NvidiaPreload_Click"/>
-                                                            <Button x:Name="NvidiaGameSettingsButton" Style="{StaticResource DockButton}" Tag="&#xE713;" Content="Game Settings" Click="NvidiaGameSettings_Click"/>
                                                             <Button x:Name="NvidiaUninstallButton" Style="{StaticResource DockButton}" Tag="&#xE74D;" Content="Uninstall" Visibility="Collapsed" ToolTip="Uninstall Darner from your device." Click="NvidiaUninstall_Click"/>
                                                         </StackPanel>
                                                     </Border>
@@ -2503,26 +2518,6 @@
                                     </StackPanel>
                                 </Grid>
                             </Button>
-                            <Button x:Name="CnfCardKovak" Style="{StaticResource CnfVariantCard}" Click="CnfCardKovak_Click" AutomationProperties.Name="Project-Kovak">
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="*"/>
-                                    </Grid.ColumnDefinitions>
-                                    <Grid Width="36" Height="36" Margin="0,0,12,0" VerticalAlignment="Center">
-                                        <Border CornerRadius="10" Background="{DynamicResource Surface.Elevated}"/>
-                                        <Border x:Name="CnfCardKovakTint" CornerRadius="10" Opacity="0.28" Background="Transparent"/>
-                                        <TextBlock x:Name="CnfCardKovakIcon" Text="&#xE896;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16"
-                                                   Foreground="{DynamicResource Text.Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                    </Grid>
-                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                        <StackPanel Orientation="Horizontal">
-                                            <TextBlock Text="Project-Kovak" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
-                                        </StackPanel>
-                                        <TextBlock Text="Vodka style - Xbox Series runtime" TextWrapping="Wrap" FontSize="{StaticResource Type.Caption}" Foreground="{DynamicResource Text.Muted}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
-                                    </StackPanel>
-                                </Grid>
-                            </Button>
                                                                 <Button x:Name="CnfCardCommunity" Style="{StaticResource CnfVariantCard}" Click="CnfCardCommunity_Click" AutomationProperties.Name="Larpcity (Community)">
                                 <Grid>
                                     <Grid.ColumnDefinitions>
@@ -2728,6 +2723,7 @@
                                                             <Border Style="{StaticResource DockDivider}" Visibility="{Binding Visibility, ElementName=CnfPlatformBox}"/>
                                                             <Button x:Name="CnfInstallButton" Style="{StaticResource DockButton}" Tag="&#xE896;" Content="Install ▾" Click="CnfInstall_Click"/>
                                                             <Button x:Name="CnfCheckButton" Style="{StaticResource DockButton}" Tag="&#xE895;" Content="Check for updates" Click="CnfCheck_Click"/>
+                                                            <Button x:Name="CnfDockGameSettingsButton" Style="{StaticResource DockButton}" Tag="&#xE713;" Content="Game Settings" Click="CnfGameSettings_Click"/>
                                                         </WrapPanel>
                                                     </Border>
                                                     <Border Style="{StaticResource ActionDock}" Margin="0,0,10,8" Visibility="{Binding Visibility, ElementName=CnfUninstallButton}">
@@ -2756,13 +2752,15 @@
                                 <Border x:Name="CnfLocationBar" Style="{StaticResource SubPageCard}" Padding="14,10,8,10" Margin="0,12,0,0" Visibility="Collapsed"/>
 
                                 <!-- Notices: amber marks attention, the text stays readable -->
-                                <Border Style="{StaticResource SubPageCard}" Padding="16,14" Margin="0,12,0,12">
+                                <Border x:Name="CnfFirstLaunchCard" Style="{StaticResource SubPageCard}" Padding="16,14" Margin="0,12,0,12">
                                     <StackPanel>
                                         <TextBlock x:Name="CnfOriginalWarningText" Visibility="Collapsed" FontSize="{StaticResource Type.Body}" FontWeight="Bold" Foreground="{DynamicResource Status.Attention}" TextWrapping="Wrap" Margin="0,0,0,12"
                                                    Text="If Windows Security flags Original CNF, keep the file blocked. Check the download source and ask the runner’s maintainers to review the alert before running it."/>
                                         <DockPanel>
+                                            <Button DockPanel.Dock="Right" Style="{StaticResource CardIconButton}" Content="&#xE8BB;" FontFamily="{DynamicResource Font.Icon}" FontSize="12" Padding="6,2" VerticalAlignment="Top" ToolTip="Hide this notice" AutomationProperties.Name="Hide this notice" Click="CnfNoticeClose_Click"/>
+                                            
                                             <TextBlock DockPanel.Dock="Left" Text="&#xE7BA;" FontFamily="{DynamicResource Font.Icon}" FontWeight="Normal" TextOptions.TextFormattingMode="Display" FontSize="16" Foreground="{DynamicResource Status.Attention}" Margin="0,1,12,0" VerticalAlignment="Top"/>
-                                            <TextBlock FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" LineHeight="19"
+                                            <TextBlock FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" LineHeight="19" Margin="0,0,36,0"
                                                        Text="First launch only: CNF compiles shaders — this can take tens of minutes (about 30–40 min reported on a 16 GB card); loads are slow, don't close it. If the screen stays grey/idle after compiling, press Enter in the game window once."/>
                                         </DockPanel>
                                         <DockPanel Margin="0,10,0,0">
@@ -2786,6 +2784,9 @@
                                         <WrapPanel x:Name="CnfPicturePanel"/>
                                         <TabControl x:Name="CnfRunnerSettings" Visibility="Collapsed"
                                                     Style="{StaticResource SettingsSegmentedPicker}"/>
+                                        <Expander x:Name="CnfLaunchExpander" Header="Launch options" IsExpanded="False" Visibility="Collapsed" Foreground="{DynamicResource Text.Heading}" FontWeight="SemiBold" Margin="0,4,0,0">
+                                          <WrapPanel x:Name="CnfLaunchPanel" Margin="0,12,0,0"/>
+                                        </Expander>
                                         <Expander x:Name="CnfOtherExpander" Header="Other settings" Foreground="{DynamicResource Text.Heading}" FontWeight="SemiBold" Margin="0,4,0,0">
                                           <WrapPanel x:Name="CnfOtherPanel" Margin="0,12,0,0"/>
                                         </Expander>
@@ -3336,6 +3337,7 @@
                                                     <Button x:Name="TrueKeysDeleteButton" Style="{StaticResource FolderRowDangerButton}" Tag="&#xE74D;" ToolTip="Remove truekeys from Vodka" Margin="2,0,0,0" Click="TrueKeysDelete_Click"/>
                                                     <Button x:Name="TrueKeysCheckButton" Style="{StaticResource CompactDockButton}" Tag="&#xE895;" Content="Check for updates" Margin="4,2,0,2" Click="TrueKeysCheck_Click"/>
                                                     <Button x:Name="TrueKeysSettingsButton" Style="{StaticResource CompactDockButton}" Tag="&#xE713;" Content="Open settings" Margin="4,2,0,2" Click="TrueKeysSettings_Click"/>
+                                                    <Button x:Name="TrueKeysGitHubButton" Style="{StaticResource CompactDockButton}" Tag="&#xE8A7;" Content="GitHub" ToolTip="https://github.com/FiveNine/truekeys" Margin="4,2,0,2" Click="TrueKeysGitHub_Click"/>
                                                 </WrapPanel>
                                                 <Border Height="1" Background="{DynamicResource Border.Divider}" Margin="0,14,0,16"/>
                                                 <TextBlock Text="About" Style="{StaticResource CardHeading}"/>
@@ -4490,13 +4492,6 @@
                                                       ToolTip="Splits Install / Update into Update Source (downloads the runner with git, builds and runs nothing) and Build (builds the downloaded source without updating it), so a runner's new code can be checked before it is built."
                                                       Checked="ReviewBeforeBuild_Changed"
                                                       Unchecked="ReviewBeforeBuild_Changed" BorderThickness="0"/>
-                                        <ToggleButton x:Name="ShowPreLaunchTipsToggle"
-                                                      Style="{StaticResource SettingsSwitchRow}" Tag="&#xE82F;"
-                                                      Content="Show Pre-launch Tips: ON"
-                                                      IsChecked="True"
-                                                      ToolTip="Shows the tips before a game starts. Turn this off to skip that dialog; it can be turned back on here at any time."
-                                                      Checked="ShowPreLaunchTips_Changed"
-                                                      Unchecked="ShowPreLaunchTips_Changed"/>
                                         <ToggleButton x:Name="ControllerNavToggle"
                                                       Style="{StaticResource SettingsSwitchRow}" Tag="&#xE7FC;"
                                                       Content="Controller Navigation: ON"

@@ -82,7 +82,7 @@ public partial class MainWindow
             ApplyVodkaConsoleThumb(ConsoleModeFor(profile!) != "x");
             RuntimeButton.Visibility = Visibility.Visible;
             VodkaNoteBorder.Visibility = Visibility.Collapsed;
-            VodkaFirstLaunchCard.Visibility = Visibility.Visible;
+            VodkaFirstLaunchCard.Visibility = FirstLaunchNoticeShown(profile!.Id) ? Visibility.Visible : Visibility.Collapsed;
             ApplyVodkaSourceButtons(profile!);
             return;
         }
@@ -141,6 +141,21 @@ public partial class MainWindow
             : pending ? (IsVodka(profile) ? "New source is downloaded. Build it to get vodka.exe." : "New source is downloaded. Click Build.")
             : "Already built. Update the source to build a newer version.";
         InstallButton.Opacity = pending ? 1 : 0.6;
+        if (!_config.ReviewBeforeBuild)
+        {
+            // Review Before Build off: like every other runner, one Install / Update. Its menu downloads the chosen
+            // release or commit, and the build follows at once (RunVodkaSourceAsync).
+            UpdateSourceButton.Visibility = Visibility.Collapsed;
+            VodkaSourceMenu.PlacementTarget = InstallButton;
+            InstallButton.Content = "Install / Update";
+            InstallButton.Tag = "\uE896";
+            InstallButton.Opacity = 1;
+            InstallButton.ToolTip = "Download the newest Stable or Experimental source and build it.";
+        }
+        else
+        {
+            VodkaSourceMenu.PlacementTarget = UpdateSourceButton;
+        }
         // Build is blue with the yellow dot once a new source is downloaded; otherwise the normal dock colour.
         if (pending)
         {
@@ -246,6 +261,21 @@ public partial class MainWindow
         return win.ShowDialog() == true ? result : null;
     }
 
+    private bool _vodkaBuildingAfterDownload;
+
+    /// <summary>
+    /// Review Before Build off: builds the source that was just downloaded. It runs after the download's busy state is
+    /// cleared, through the normal Install / Update build path.
+    /// </summary>
+    private void BuildAfterDownloadLater(RunnerProfile profile) =>
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            if (Selected != profile) return;
+            _vodkaBuildingAfterDownload = true;
+            try { Install_Click(this, new RoutedEventArgs()); }
+            finally { _vodkaBuildingAfterDownload = false; }
+        }), System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+
     private async Task RunVodkaSourceAsync(RunnerProfile profile, string channel, string? version)
     {
         if (Selected != profile || !RunnerService.IsChannelRunner(profile) || Progress.IsIndeterminate || _launchCts != null) return;
@@ -268,6 +298,7 @@ public partial class MainWindow
 
             await RefreshVersionAsync();
             await CheckAllRunnersHealthAsync();
+            if (ok && !_config.ReviewBeforeBuild) BuildAfterDownloadLater(profile);
         }
         catch (Exception ex)
         {
@@ -630,10 +661,11 @@ public partial class MainWindow
 
         var source = RunnerService.RunDir(profile);
         var script = Path.Combine(source, "scripts", "get-runtimes.ps1");
-        if (File.Exists(script)) return await RunRuntimeScriptAsync(profile, script, source, keys, log, destination);
+        if (File.Exists(script) && !RuntimeScriptLacks(script, keys))
+            return await RunRuntimeScriptAsync(profile, script, source, keys, log, destination);
 
         // Only Vodka itself has no destination, and it needs its source anyway.
-        if (destination == null)
+        if (destination == null && !File.Exists(script))
         {
             log("[!!] Vodka's source is not downloaded. Pick 'Install Stable' in the 'Install Source' menu first.");
             return false;
@@ -641,7 +673,11 @@ public partial class MainWindow
         var folder = Path.Combine(Path.GetTempPath(), "AmericasLauncher-runtime-script-" + Guid.NewGuid().ToString("N"));
         try
         {
-            log("Vodka is not installed. Getting its runtime download script...");
+            // The downloaded source is older than a component the launcher asks for (its script does not list it yet):
+            // the newest release's script has it, and its download addresses and hashes are the ones to use.
+            log(File.Exists(script)
+                ? "The Vodka source on disk has an older runtime list. Getting the newest runtime script..."
+                : "Vodka is not installed. Getting its runtime download script...");
             try { script = await VodkaSource.DownloadRuntimeScriptAsync(profile.GitUrl, folder); }
             catch (Exception ex) when (ex is HttpRequestException or IOException or UnauthorizedAccessException or OperationCanceledException)
             {
@@ -654,6 +690,16 @@ public partial class MainWindow
         {
             try { Directory.Delete(folder, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
         }
+    }
+
+    /// <summary>True when the script does not define one of the components (an older Vodka source).</summary>
+    private static bool RuntimeScriptLacks(string script, string[] keys)
+    {
+        string text;
+        try { text = File.ReadAllText(script); }
+        catch (IOException) { return false; }
+        return keys.Any(k => !System.Text.RegularExpressions.Regex.IsMatch(
+            text, @"(?m)^\s*" + System.Text.RegularExpressions.Regex.Escape(k) + @"\s*=\s*@\{"));
     }
 
     private async Task<bool> RunRuntimeScriptAsync(RunnerProfile profile, string script, string workingDirectory, string[] keys,

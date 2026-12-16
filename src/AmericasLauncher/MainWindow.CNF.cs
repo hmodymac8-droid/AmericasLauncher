@@ -258,6 +258,7 @@ public partial class MainWindow
         if (CnfOriginalWarningText != null) CnfOriginalWarningText.Visibility = CnfActive == CnfRunner.Original ? Visibility.Visible : Visibility.Collapsed;
         CnfPlayButton.IsEnabled = installed && !_cnfBusy && !_cnfRunning;
         ApplyCnfFirstLaunchName();
+        CnfFirstLaunchCard.Visibility = FirstLaunchNoticeShown(PlayKey(CnfActive)) ? Visibility.Visible : Visibility.Collapsed;
         ApplyCnfConsoleThumb(animate: false);
         CnfStopButton.IsEnabled = runsHere;
         UpdateCnfCards(hasUpdate);
@@ -361,8 +362,6 @@ public partial class MainWindow
 
     private void CnfCardVodkaRdna_Click(object sender, RoutedEventArgs e) => OpenVodkaFamily("vodka-rdna", sender, e);
 
-    private void CnfCardKovak_Click(object sender, RoutedEventArgs e) => OpenVodkaFamily("kovak", sender, e);
-
     /// <summary>Shows one Vodka family card (Vodka or Vodka-RDNA). Clicking the card that is already shown looks for updates.</summary>
     private void OpenVodkaFamily(string id, object sender, RoutedEventArgs e)
     {
@@ -403,7 +402,7 @@ public partial class MainWindow
         _vodkaOnCnf = on;
         if (on)
         {
-            VodkaFirstLaunchCard.Visibility = Visibility.Visible;
+            VodkaFirstLaunchCard.Visibility = FirstLaunchNoticeShown(_vodkaFamilyId) ? Visibility.Visible : Visibility.Collapsed;
             VodkaNoteBorder.Visibility = Visibility.Collapsed;
             ApplyVodkaFamilyTexts();
             LaunchView.Children.Remove(LaunchDetailPanel);
@@ -490,7 +489,6 @@ public partial class MainWindow
         {
             case "vodka": CnfCardVodka_Click(sender, e); break;
             case "vodka-rdna": CnfCardVodkaRdna_Click(sender, e); break;
-            case "kovak": CnfCardKovak_Click(sender, e); break;
             case "community": CnfCardCommunity_Click(sender, e); break;
             case "original": CnfSelectRunner(CnfRunner.Original); break;
             case "amd": CnfSelectRunner(CnfRunner.Amd); break;
@@ -505,6 +503,7 @@ public partial class MainWindow
     /// </summary>
     private void UpdateCnfCards(bool activeHasUpdate = false)
     {
+        ApplyCnfFavorites();
         if (CnfCardVodka != null)
         {
             CnfCardVodka.Tag = _vodkaOnCnf && _vodkaFamilyId == "vodka" ? "Selected" : null;
@@ -539,24 +538,6 @@ public partial class MainWindow
             {
                 CnfCardVodkaRdnaIcon.Text = rdnaUpdate ? "\uE895" : rdnaInstalled ? "\uE73E" : "\uE896";
                 CnfCardVodkaRdnaIcon.SetResourceReference(TextBlock.ForegroundProperty, rdnaInstalled ? "Text.Heading" : "Text.Muted");
-            }
-        }
-        if (CnfCardKovak != null)
-        {
-            CnfCardKovak.Tag = _vodkaOnCnf && _vodkaFamilyId == "kovak" ? "Selected" : null;
-            var kovak = RuntimeKovakProfile();
-            var kovakInstalled = kovak != null && _runners.IsInstalled(kovak);
-            var kovakUpdate = kovakInstalled && kovak?.HealthState == RunnerHealthState.UpdateAvailable;
-            if (CnfCardKovakTint != null)
-            {
-                if (kovakInstalled) CnfCardKovakTint.SetResourceReference(Border.BackgroundProperty, kovakUpdate ? "Status.Warning" : "Status.Success");
-                else CnfCardKovakTint.Background = System.Windows.Media.Brushes.Transparent;
-                DimPortrait(CnfCardKovakTint, kovakInstalled);
-            }
-            if (CnfCardKovakIcon != null)
-            {
-                CnfCardKovakIcon.Text = kovakUpdate ? "\uE895" : kovakInstalled ? "\uE73E" : "\uE896";
-                CnfCardKovakIcon.SetResourceReference(TextBlock.ForegroundProperty, kovakInstalled ? "Text.Heading" : "Text.Muted");
             }
         }
         var rows = new (CnfRunner Runner, Button Card, Border Tint, TextBlock Icon)[]
@@ -609,7 +590,7 @@ public partial class MainWindow
         CnfBannerName.Text = Localizer.T(CnfDisplayName(runner));
         CnfHeaderDescription.Text = Localizer.T(runner switch
         {
-            CnfRunner.Community => "Install downloads the nvidia-FULL or amd-FULL release from github.com/larpcity/larp/releases, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
+            CnfRunner.Community => "Install downloads the nvidia-FULL or amd-FULL release from git.larpcity.xyz/larpcity/larp/releases, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
             CnfRunner.Amd => "Install downloads the zip release from github.com/iceboerg00/larp-amd, then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
             CnfRunner.Gimzzy => "Gimzzy - Based from Larp",
             _ => "Install downloads larp.zip, extracts it and then runs configure.cmd in the log below. Play runs series-s.cmd or series-x.cmd.",
@@ -1254,6 +1235,9 @@ public partial class MainWindow
         {
             _config.OneClickCnfConsole = isX ? "x" : "s";
             try { _configService.Save(_config); } catch { }
+            // Game Settings shows menu_style.ini's console: keep it in step with the switch now, not only at the next Play.
+            if (CnfActive == CnfRunner.Community && CnfTitleFolder() is { } title)
+                try { LarpCitySettings.SelectLaunchConsole(Path.Combine(title, "menu_style.ini"), seriesS: !isX); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
         }
         ApplyCnfConsoleThumb(animate: true);
     }
